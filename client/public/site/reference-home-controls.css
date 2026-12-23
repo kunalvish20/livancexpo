@@ -1,0 +1,27 @@
+/* Compact professional calendar shared by both homepage booking services. */
+main.reference-home [hidden]{display:none!important}
+main.reference-home .livance-date-picker{display:block;position:relative;width:100%;min-width:0}
+main.reference-home .livance-date-trigger{display:flex!important;align-items:center;justify-content:space-between;gap:12px;border:1px solid #d6dce3;background:#fff;color:#18243b;border-radius:11px;padding:13px 16px;min-height:53px;width:100%;font:550 15px/1.4 Figtree,system-ui,sans-serif;cursor:pointer;transition:border-color .18s,box-shadow .18s}
+main.reference-home .livance-date-trigger:hover{border-color:#c4743e}main.reference-home .livance-date-trigger:focus-visible{outline:2px solid #d86d2b;outline-offset:3px}main.reference-home .livance-date-trigger[aria-expanded="true"]{border-color:#d86d2b;box-shadow:0 0 0 3px #d86d2b22}
+body > .livance-date-popup{position:fixed;z-index:2147483000;top:12px;left:12px;right:auto;width:min(340px,calc(100vw - 32px));padding:16px;border:1px solid #e3e6ec;border-radius:16px;box-shadow:0 14px 45px #1b29451c;background:#fff;color:#14213d;font:14px/1.4 Figtree,system-ui,sans-serif}
+body > .livance-date-popup .livance-calendar-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+body > .livance-date-popup .livance-calendar-header button{width:36px;height:36px;display:grid;place-items:center;border:1px solid #e9ebef;border-radius:9px;background:#fff;color:#14213d;cursor:pointer;font-size:24px}
+body > .livance-date-popup .livance-calendar-header button:disabled{opacity:.25;cursor:not-allowed}
+body > .livance-date-popup .livance-month-title{font-weight:750;font-size:15px;letter-spacing:-.015em}
+body > .livance-date-popup .livance-weekdays,body > .livance-date-popup .livance-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px}
+body > .livance-date-popup .livance-weekdays{color:#647084;font-size:12px;margin-bottom:5px}
+body > .livance-date-popup .livance-weekdays span{padding:6px 2px}
+body > .livance-date-popup .livance-calendar-day{aspect-ratio:1;border-radius:9px!important;border:0!important;display:grid;place-items:center;padding:0!important;color:#14213d!important;background:transparent!important;cursor:pointer!important;font:600 13px Figtree,system-ui,sans-serif!important;min-height:35px;box-shadow:none!important}
+body > .livance-date-popup .livance-calendar-day:hover:not(:disabled){background:#fff0e5!important}
+body > .livance-date-popup .livance-calendar-day.selected{background:#d9692a!important;color:#fff!important}
+body > .livance-date-popup .livance-calendar-day.today:not(.selected){border:1px solid #d9692a!important;color:#b64e11!important}
+body > .livance-date-popup .livance-calendar-day:disabled{color:#c4c8d0!important;cursor:not-allowed!important}
+body > .livance-date-popup .livance-calendar-day:focus-visible{outline:2px solid #d9692a;outline-offset:2px}
+body > .livance-date-popup .livance-calendar-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #edf0f3}
+body > .livance-date-popup .livance-calendar-bottom button{border:none;background:none;color:#c45d1e;cursor:pointer;font-weight:700;padding:8px}
+body > .livance-date-popup .livance-calendar-bottom span{font-size:11px;color:#7b8795}
+@media(max-width:700px){body > .livance-date-popup{max-width:calc(100vw - 24px)}main.reference-home .livance-date-trigger{min-height:52px}}
+
+/* Detached calendar must remain above the next homepage section and scroll containers. */
+body > .livance-date-popup[hidden]{display:none!important}
+body > .livance-date-popup{overscroll-behavior:contain;box-sizing:border-box;max-height:calc(100dvh - 24px);overflow-y:auto}

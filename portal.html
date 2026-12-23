@@ -1,0 +1,30 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta name="color-scheme" content="only light"><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0E1B36"/><link rel="icon" type="image/png" href="/favicon.png"/><meta name="description" content="Livance flexible workspaces, meeting rooms, virtual offices and managed coworking."/><meta name="robots" content="noindex, follow"/><link rel="describedby" href="/llms.txt" type="text/markdown"/><link rel="ard" href="/.well-known/ard.json" type="application/json"/><link rel="preconnect" href="https://checkout.razorpay.com" crossorigin><link rel="preconnect" href="https://api.razorpay.com" crossorigin><link rel="preconnect" href="https://api.razorpay.com"><script>
+if(['/book','/checkout','/checkout-vo','/virtual-office/checkout'].includes(location.pathname)){
+ // Start the anonymous reads before the module graph and booking document.
+ window.lvInitialReads=new Map();
+ const paths=['/public-state','/checkout/config'];
+ if(['/book','/checkout'].includes(location.pathname))paths.push('/availability');
+ for(const path of paths){
+  const abort=new AbortController();
+  const timeout=setTimeout(()=>abort.abort(),path==='/availability'?12000:8000);
+  const response=fetch('/api/v2'+path,{signal:abort.signal,cache:'no-store'}).finally(()=>clearTimeout(timeout));
+  response.catch(()=>{});
+  window.lvInitialReads.set(path,response);
+ }
+ // Begin SDK execution alongside the React module graph, without blocking layout.
+ window.lvCheckoutBoot=new Promise(resolve=>{
+  const start=performance.now(),sdk=document.createElement('script');
+  const timer=setTimeout(()=>finish(false),15000);
+  function finish(ok){
+   clearTimeout(timer);sdk.onload=sdk.onerror=null;
+   if(!ok)sdk.remove();
+   resolve(ok);
+   performance.measure('livance-early-sdk',{start,end:performance.now()});
+  }
+  sdk.onload=()=>finish(typeof window.Razorpay==='function');
+  sdk.onerror=()=>finish(false);
+  sdk.async=true;sdk.src='https://checkout.razorpay.com/v1/checkout.js';
+  document.head.append(sdk);
+ });
+}
+</script><title>Livance — Work better, together</title><link rel="preload" href="/site/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin/><link rel="stylesheet" href="/site/select.css"/><link rel="stylesheet" href="/site/workscape-tokens.css"><link rel="stylesheet" href="/site/unified-chrome.css"><link rel="stylesheet" href="/site/final-ui-tuning.css"><link rel="stylesheet" href="/site/livance-app.css"></head><body><div id="root"></div><script type="module" src="/client/src/main.jsx"></script></body></html>

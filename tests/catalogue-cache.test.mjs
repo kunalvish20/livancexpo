@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readCatalogue,invalidateCatalogue} from '../server/catalogue-cache.js';
+let calls=0;
+const db={from(table){assert.equal(table,'livance_public_state');return {select(col){assert.equal(col,'payload');return {eq(key,id){assert.equal(key,'id');assert.equal(id,1);return {async maybeSingle(){calls++;await new Promise(r=>setTimeout(r,15));return {data:{payload:{version:calls}},error:null};}}}}}}}};
+invalidateCatalogue();
+const [a,b,c]=await Promise.all([readCatalogue(db),readCatalogue(db),readCatalogue(db)]);
+assert.equal(calls,1,'Concurrent catalogue reads must coalesce');
+assert.deepEqual(a,b);assert.deepEqual(b,c);
+const d=await readCatalogue(db);assert.equal(calls,1);assert.deepEqual(d,a);
+invalidateCatalogue();
+const e=await readCatalogue(db);assert.equal(calls,2);assert.notDeepEqual(e,a);
+console.log('PASS: concurrent catalogue reads deduplicated, cache reused, explicit invalidation works');

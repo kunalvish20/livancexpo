@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Script} from 'node:vm';
+import {applyGuestCoupon} from '../server/discounts.js';
+const read=x=>readFileSync(new URL('../'+x,import.meta.url),'utf8');
+const crm=read('client/src/crm.jsx'),guest=read('server/guest-checkout.js'),client=read('client/public/site/guest-payment.js'),publicSite=read('client/public/reference/livance-public.html'),digio=read('server/digio.js');
+assert.equal((crm.match(/<LeadsWorkspace\s/g)||[]).length,1,'Leads workspace must render once');
+assert.match(crm,/&&<ChromeFooter\/>/,'Public footer must be conditional');
+assert.match(crm,/<DateField/, 'Date field component must be present');
+assert.match(crm,/\['Discounts','KYC'\]/,'Marketing and KYC panels must be linked');
+assert.match(guest,/ensureVerifiedKyc\(/,'Virtual Office checkout requires KYC');
+assert.ok(guest.indexOf('if(existing)')<guest.indexOf('const verifiedKyc=await ensureVerifiedKyc'), 'Existing paid checkout should be resumable without new KYC');
+assert.match(client,/dataset\.code/,'Coupon code must be extracted without display copy');
+assert.match(publicSite,/BRIDGE\.guestQuote/,'Coupon must be verified by server');
+assert.ok(!publicSite.includes('Try LIVANCE10'), 'Do not promote unconfigured coupons');
+assert.match(digio,/status!=='verified'/,'Do not accept KYC success solely from browser');
+for(const match of publicSite.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)){if(match[1].trim())new Script(match[1]);}
+const coupon={code:'TEST10',discount_type:'percent',value:10,scope:'virtual_office',active:true,minimum_paise:0};
+const stubDb={from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:coupon,error:null})})})})};
+const subtotal=100000;const cost={selection:{kind:'virtual_office'},quote:{taxable_paise:subtotal,lines:[{taxable_paise:subtotal,cgst_paise:9000,sgst_paise:9000,igst_paise:0}],amount_paise:118000}};
+const discounted=await applyGuestCoupon(stubDb,cost,'test10');
+assert.equal(discounted.quote.discount_paise,10000);assert.equal(discounted.quote.taxable_paise,90000);assert.equal(discounted.quote.amount_paise,106200);assert.equal(discounted.quote.discount_code,'TEST10');
+await assert.rejects(()=>applyGuestCoupon(stubDb,{...cost,selection:{kind:'day_pass'}},'test10'),/does not apply/);
+console.log('PASS: one Leads renderer, admin footer, date picker, Digio pre-payment gate/resume, server coupon validation, quote math, embedded JS syntax');

@@ -1,0 +1,134 @@
+/* V12 CRM typography and consistent forms; same visual language as original demo. */
+html.crm-mode,html.crm-mode body,html.crm-mode button,html.crm-mode input,html.crm-mode textarea,html.crm-mode select{font-family:'Livance Sans',system-ui,sans-serif}
+.crm-mode .admin-shell .workspace{min-width:0}.crm-mode .admin-shell h1{font-size:clamp(25px,2.35vw,36px);letter-spacing:-.035em;line-height:1.18}.crm-mode .admin-shell h2{font-size:19px;line-height:1.35;letter-spacing:-.02em}.crm-mode .admin-shell h3{font-size:15px;font-weight:650}.crm-mode .admin-shell .lead-filters{gap:16px;align-items:end}.crm-mode .admin-shell label{display:grid;gap:8px;min-width:0;color:#0e1b36;font-size:13px;font-weight:550;line-height:1.4}.crm-mode .admin-shell label.check{display:flex;align-items:center}.crm-mode .admin-shell input:not([type=checkbox],[type=radio]),.crm-mode .admin-shell textarea{font:inherit;font-size:14px;background:#ffffff;color:#0e1b36;border:1px solid #b9c3d2;border-radius:10px;min-height:52px;padding:10px 14px;width:100%;min-width:0}.crm-mode .admin-shell textarea{min-height:100px;resize:vertical}.crm-mode .admin-shell .lead-form-grid{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.crm-mode .admin-shell .add-lead{scroll-margin-top:20px}.crm-mode .admin-shell .add-lead form{gap:18px}.crm-mode .admin-shell .add-lead form h3{margin:8px 0 0;border-top:1px solid #f2f5f9;padding-top:16px}.crm-mode .admin-shell .add-lead form h3:first-child{border:0;padding-top:0}.crm-mode .admin-shell .lead-name{padding:0;text-align:left;min-height:0;display:inline;color:#c5480d;background:transparent;border:0;white-space:normal;font-size:14px}.crm-mode .admin-shell td{vertical-align:top}.crm-mode .admin-shell .table-wrap{width:100%;max-width:100%;overflow-x:auto}.crm-mode .admin-shell .lv-stage-negotiation{background:#f2f5f9;color:#c5480d}.crm-mode .admin-shell .lv-stage-negotiation>span{background:#c5480d}.crm-mode .admin-shell .table-card td .lv-select-trigger{min-height:44px;font-size:13px!important}.crm-mode .admin-shell .lead-filters .filter-actions{display:flex;gap:10px;flex-wrap:wrap}.crm-mode .admin-shell .lead-board{grid-template-columns:repeat(7,minmax(220px,1fr));overflow:auto}.crm-mode .admin-shell .lead-tabs{gap:8px}.crm-mode .admin-shell .stats article{min-width:0}.crm-mode .admin-shell .lv-select-list{font-family:'Livance Sans',system-ui,sans-serif}
+
+/* ---- Leads table: clean, structured desktop UI ---- */
+.crm-mode .admin-shell .table-card table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.crm-mode .admin-shell .table-wrap{width:100%;max-width:100%;overflow:hidden}
+.crm-mode .admin-shell .table-card thead th{position:sticky;top:0;z-index:3;background:#fff;color:#47536b;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:1px solid #f2f5f9;white-space:nowrap}
+.crm-mode .admin-shell .table-card tbody tr{border-bottom:1px solid #f2f5f9;transition:background .12s ease}
+.crm-mode .admin-shell .table-card tbody tr:nth-child(even){background:#fbfdff}
+.crm-mode .admin-shell .table-card tbody tr:hover{background:#f2f5f9}
+.crm-mode .admin-shell .table-card td{padding:10px 12px;font-size:13px;color:#0e1b36;vertical-align:middle;overflow-wrap:anywhere}
+.crm-mode .admin-shell .table-card td:first-child{width:40px;padding-left:12px}
+.crm-mode .admin-shell .table-card td:nth-child(2){width:19%}
+.crm-mode .admin-shell .table-card td:nth-child(3){width:14%}
+.crm-mode .admin-shell .table-card td:nth-child(4){width:12%}
+.crm-mode .admin-shell .table-card td:nth-child(5){width:11%}
+.crm-mode .admin-shell .table-card td:nth-child(6){width:13%}
+.crm-mode .admin-shell .table-card td:nth-child(7){width:7%}
+.crm-mode .admin-shell .table-card td:nth-child(8){width:8%}
+.crm-mode .admin-shell .table-card td:nth-child(9){width:10%}
+.crm-mode .admin-shell .table-card td:last-child{width:14%;overflow:visible}
+.crm-mode .admin-shell .table-card .lead-name{color:#c5480d;font-weight:600;font-size:14px;text-decoration:none;display:inline-block;white-space:normal}
+.crm-mode .admin-shell .table-card .lead-name:hover{color:#a23706;text-decoration:underline}
+.crm-mode .admin-shell .table-card .lead-meta{display:block;font-size:11px;color:#47536b;margin-top:2px;white-space:normal;line-height:1.4}
+.crm-mode .admin-shell .table-card .value-cell{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.crm-mode .admin-shell .table-card .date-cell{white-space:nowrap;color:#47536b}
+.crm-mode .admin-shell .table-card .actions{display:flex;gap:6px;align-items:center;justify-content:flex-start;white-space:nowrap}
+.crm-mode .admin-shell .table-card .actions .secondary{font-size:11px;padding:5px 10px;min-height:32px;white-space:nowrap}
+.crm-mode .admin-shell .table-card .stage-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:650;white-space:nowrap}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot-new{background:#22c55e}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot-contacted{background:#3b82f6}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot-qualified{background:#8b5cf6}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot-proposal{background:#f59e0b}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot-negotiation{background:#c5480d}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot-won{background:#10b981}
+.crm-mode .admin-shell .table-card .stage-badge .stage-dot-lost{background:#9ca3af}
+.crm-mode .admin-shell .bulk-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #f2f5f9;border-radius:10px;background:#fff;margin-bottom:14px;flex-wrap:wrap}
+.crm-mode .admin-shell .bulk-bar label.check{margin:0}
+.crm-mode .admin-shell .bulk-bar .stage-badge{font-size:11px;padding:3px 9px}
+
+/* ---- Custom month picker ---- */
+.crm-mode .admin-shell .month-picker{position:relative;display:inline-block}
+.crm-mode .admin-shell .month-picker-btn{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;background:#fff;border:1px solid #b9c3d2;border-radius:10px;min-height:52px;padding:10px 14px;cursor:pointer;color:#0e1b36}
+.crm-mode .admin-shell .month-picker-btn:hover{border-color:#c5480d}
+.crm-mode .admin-shell .month-picker-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:50;background:#fff;border:1px solid #b9c3d2;border-radius:12px;padding:14px;box-shadow:0 12px 32px rgba(20,33,61,.12);min-width:260px}
+.crm-mode .admin-shell .month-picker-year{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.crm-mode .admin-shell .month-picker-year button{background:transparent;border:0;border-radius:8px;width:32px;height:32px;font-size:16px;color:#0e1b36;cursor:pointer}
+.crm-mode .admin-shell .month-picker-year button:hover{background:#f2f5f9}
+.crm-mode .admin-shell .month-picker-year-label{font-weight:650;font-size:15px;min-width:44px;text-align:center}
+.crm-mode .admin-shell .month-picker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.crm-mode .admin-shell .month-picker-grid button{background:transparent;border:0;border-radius:8px;padding:10px;font-size:13px;color:#0e1b36;cursor:pointer}
+.crm-mode .admin-shell .month-picker-grid button:hover{background:#f2f5f9}
+.crm-mode .admin-shell .month-picker-grid button.selected{background:#c5480d;color:#fff}
+
+/* ---- Email page redesign ---- */
+.crm-mode .admin-shell .email-page{max-width:860px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 64px}
+.crm-mode .admin-shell .email-page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.crm-mode .admin-shell .email-page-header > div h1{font-size:clamp(24px,2.5vw,32px);letter-spacing:-.03em;margin:0 0 4px}
+.crm-mode .admin-shell .email-page-header > div .muted{margin:0;font-size:14px;color:#47536b}
+.crm-mode .admin-shell .email-card{border:none;border-radius:16px;box-shadow:0 4px 20px rgba(20,33,61,.06);overflow:hidden}
+.crm-mode .admin-shell .card-head{padding:20px 24px;border-bottom:1px solid #f2f5f9;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.crm-mode .admin-shell .card-head h2{margin:0;font-size:18px;letter-spacing:-.02em}
+.crm-mode .admin-shell .card-head .muted{margin:0;font-size:13px;color:#47536b}
+.crm-mode .admin-shell .email-card form{padding:20px 24px;display:grid;gap:16px}
+.crm-mode .admin-shell .email-card label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#0e1b36;letter-spacing:.04em;text-transform:uppercase}
+.crm-mode .admin-shell .email-card input,.crm-mode .admin-shell .email-card textarea{font:inherit;font-size:14px;background:#fff;color:#0e1b36;border:1px solid #b9c3d2;border-radius:10px;min-height:52px;padding:10px 14px;width:100%;min-width:0}
+.crm-mode .admin-shell .email-card textarea{min-height:160px;resize:vertical}
+.crm-mode .admin-shell .email-card input:focus,.crm-mode .admin-shell .email-card textarea:focus{border-color:#0e1b36;outline:none;box-shadow:0 0 0 3px rgba(14,27,54,.1)}
+.crm-mode .admin-shell .send-btn{background:#c5480d;color:#fff;border:none;border-radius:10px;font-weight:650;font-size:14px;padding:12px 24px;min-height:52px;cursor:pointer;align-self:start;width:fit-content;transition:background .15s ease,transform .12s ease}
+.crm-mode .admin-shell .send-btn:hover:not(:disabled){background:#a23706}
+.crm-mode .admin-shell .send-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* Sidebar refinements */
+.crm-mode .admin-shell .sidebar{padding:24px 16px 30px}
+.crm-mode .admin-shell .admin-profile{padding:0 0 20px;border-bottom-color:#f2f5f9}
+.crm-mode .admin-shell .nav-group{margin-bottom:16px}
+.crm-mode .admin-shell .nav-group>p{font-size:10px;font-weight:700;letter-spacing:.14em;color:#47536b;text-transform:uppercase;margin:0 0 10px;padding:0}
+.crm-mode .admin-shell .sidebar button{border-radius:10px;padding:10px 14px;gap:10px;font-size:13px;font-weight:500;color:#47536b;transition:all .15s ease}
+.crm-mode .admin-shell .sidebar button:hover{background:#f2f5f9;color:#0e1b36}
+.crm-mode .admin-shell .sidebar button.selected{background:#f2f5f9;color:#c5480d;font-weight:650}
+.crm-mode .admin-shell .sidebar button.selected:hover{background:#f2f5f9}
+
+/* ---- Admin shell: full-height flex layout (header + main + footer) ---- */
+html.crm-mode,html.crm-mode body{height:100%;margin:0}
+html.crm-mode body{display:flex;flex-direction:column;min-height:100vh}
+.crm-mode .admin-shell{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+
+/* ---- CRM layout: sidebar + workspace ---- */
+.crm-mode .crm{display:flex;flex-direction:column;height:100%;min-height:0}
+.crm-mode .admin-mobile-nav{display:none;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #f2f5f9;padding:8px 16px;gap:8px;align-items:center;font-size:13px}
+.crm-mode .crm-body{flex:1;display:flex;overflow:hidden;min-height:0}
+.crm-mode .sidebar{width:260px;flex-shrink:0;overflow-y:auto;border-right:1px solid #f2f5f9;background:#fff}
+.crm-mode .workspace{flex:1;overflow-y:auto;background:#fff;padding:24px clamp(16px,4vw,32px) 32px;min-width:0}
+
+/* ---- Titlebar: sticky, not clipped behind header ---- */
+.crm-mode .admin-shell .titlebar.admin-title{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #f2f5f9;padding-bottom:16px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.crm-mode .admin-shell .titlebar.admin-title > div{flex:1;min-width:0}
+.crm-mode .admin-shell .titlebar.admin-title h1{margin:0 0 2px;font-size:clamp(24px,2.5vw,32px);letter-spacing:-.03em}
+.crm-mode .admin-shell .titlebar.admin-title .muted{margin:0;font-size:13px;color:#47536b}
+.crm-mode .admin-shell .titlebar.admin-title .links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ---- Mobile: sidebar overlay, hamburger visible ---- */
+@media(max-width:850px){
+  .crm-mode .admin-mobile-nav{display:flex}
+  .crm-mode .crm-body{flex-direction:column}
+  .crm-mode .sidebar{width:100%;height:auto;max-height:300px;position:relative;border-right:0;border-bottom:1px solid #f2f5f9}
+  .crm-mode .sidebar.is-open{display:block}
+  .crm-mode .sidebar{display:none;position:absolute;top:0;left:0;right:0;z-index:30;box-shadow:0 4px 20px rgba(20,33,61,.12)}
+  .crm-mode .workspace{padding:16px}
+}
+
+/* Desktop: table fills container, no horizontal scroll */
+@media(min-width:851px){
+  .crm-mode .admin-shell .table-card table{min-width:0;width:100%}
+  .crm-mode .admin-shell .table-wrap{overflow-x:hidden}
+}
+
+/* Mobile: stack-friendly, touch targets larger */
+@media(max-width:850px){
+  .crm-mode .admin-shell .table-card td{padding:10px 8px;font-size:12.5px}
+  .crm-mode .admin-shell .table-card thead th{padding:8px 6px;font-size:10px}
+  .crm-mode .admin-shell .table-card .actions{flex-direction:row;gap:6px;align-items:center;flex-wrap:wrap}
+  .crm-mode .admin-shell .table-card .actions .secondary{font-size:11px;padding:6px 10px;min-height:32px}
+  .crm-mode .admin-shell .table-card td:last-child{width:auto;white-space:normal}
+  .crm-mode .admin-shell .table-card .value-cell{text-align:right}
+  .crm-mode .admin-shell .table-card .date-cell{white-space:nowrap}
+}
+
+/* Workscape operational UI: same three-colour design tokens, light in all OS modes. */
+:root{color-scheme:only light;color:#0e1b36;background:#fff}html.crm-mode body{background:#fff;color:#0e1b36}.crm-mode .top,.crm-mode .card{background:#fff;color:#0e1b36}.crm-mode button:not(.secondary,.text,.crm-password-toggle):not(:disabled){accent-color:#0e1b36}.crm-mode a{color:inherit}.crm-mode .top .brand-copy>span{color:#c5480d}.crm-mode :focus-visible{outline:2px solid #0e1b36;outline-offset:2px}
+
+html.crm-mode{color-scheme:only light}.crm-mode :is(h1,h2,h3,h4,h5,h6,label,td,th,.stats strong){color:#0e1b36;-webkit-text-fill-color:currentColor}.crm-mode .auth-photo :is(h1,h2,h3,p){color:white}.crm-mode :is(input,textarea,select){-webkit-text-fill-color:currentColor}.crm-mode ::placeholder{color:#47536b;opacity:1}.crm-mode input:-webkit-autofill{-webkit-text-fill-color:#0e1b36;box-shadow:0 0 0 1000px white inset}

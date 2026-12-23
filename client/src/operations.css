@@ -1,0 +1,90 @@
+/* One scrolling workspace, independent from the navigation. */
+html.crm-mode #root:has(.admin-shell){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+html.crm-mode #root:has(.admin-shell)>header{flex:none}
+.crm-mode #main.admin-shell{width:100%;max-width:none;min-height:0}
+#main.admin-shell .crm{align-items:stretch;min-height:0;flex:1}
+#main.admin-shell .crm-body{width:100%;position:relative;min-width:0}
+#main.admin-shell .sidebar{width:clamp(208px,16vw,248px);height:100%;max-height:100%;position:static;overflow:auto;padding:20px 12px;scrollbar-width:thin;border-right:1px solid #d9dfe8}
+#main.admin-shell .sidebar button.selected{background:#f2f5f9;color:#c5480d}
+#main.admin-shell .sidebar .nav-group{margin-top:18px}
+#main.admin-shell .workspace{width:auto;max-width:none;align-self:stretch;margin:0;min-width:0;padding:26px clamp(16px,2vw,38px) 56px;overflow:auto;background:#f2f5f9}
+#main .workspace .admin-title{position:static;background:transparent;border:0;padding:0;margin:0 0 20px}
+#main .workspace .admin-title .links{flex:0 0 auto}
+#main .workspace :is(.stats article,.card,.crm-overview article,.crm-filter-toolbar,.crm-table-card){border:1px solid #d9dfe8;box-shadow:0 2px 4px #1a396304;border-radius:12px;background:white;min-width:0}
+#main .workspace :is(.stats,.two){gap:16px;align-items:stretch}
+#main .workspace .stats article{padding:18px;border-top:3px solid #c5480d}
+#main .workspace .stats article:nth-child(2){border-top-color:#c5480d}
+#main .workspace .stats article:nth-child(3){border-top-color:#19a082}
+#main .workspace .stats strong{font-variant-numeric:tabular-nums}
+#main .workspace .card{padding:20px}
+#main .workspace .links,#main .workspace .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#main .workspace>.links{margin:14px 0}
+#main .workspace :is(.links,.actions,.crm-header-actions) button,#main .workspace form>button{min-height:38px;height:auto;padding:9px 13px;border-radius:8px;font-size:13px;white-space:nowrap}
+#main .workspace .actions button{font-size:12px;padding:7px 11px;min-height:34px}
+#main .workspace .actions button:last-child{color:#c5480d;border-color:#b9c3d2;background:#f2f5f9}
+#main .workspace .actions button:hover{background:#fdf1ea;color:#c5480d}
+#main .workspace .table-wrap{overflow-x:auto;scrollbar-width:thin}
+#main .workspace .table-wrap table{width:100%;border-collapse:collapse}
+#main .workspace .table-wrap th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#f2f5f9;color:#47536b;padding:13px 12px}
+#main .workspace .table-wrap td{font-size:13px;padding:14px 12px;vertical-align:middle;border-bottom:1px solid #d9dfe8}
+#main .workspace .table-wrap tr:hover{background:#f2f5f9}
+#main .workspace .table-wrap td[colspan]{padding:28px;text-align:center}
+#main .workspace :is(.search,form input:not([type=checkbox],[type=radio])){min-height:42px;height:42px;padding:9px 12px;min-width:0;border-radius:8px}
+#main .workspace .search{max-width:540px;background:white}
+#main .workspace[data-section=Accounts] form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+#main .workspace[data-section=Accounts] form>*{min-width:0;margin:0;font-size:13px}
+#main .workspace[data-section=Accounts] form :is(label:first-child,label:has(input[name=description]),button){grid-column:1/-1}
+#main .workspace[data-section=Accounts] form>button{justify-self:start;background:#c5480d;color:white}
+#main .workspace .trial-banner{font-size:13px;padding:12px 14px;color:#934212;background:#fff6eb;border-radius:8px}
+.payment-state{display:grid;gap:4px;justify-items:start;min-width:100px}
+.payment-state span{font-size:12px;font-weight:650;text-transform:capitalize;color:#8b4b08;background:#fff3db;padding:4px 10px;border-radius:30px}
+.payment-state span[data-state=paid]{background:#def7ec;color:#066843}
+.payment-state span[data-state=expired]{background:#eef0f5;color:#47536b}
+#main .payment-state small{font-size:11px;line-height:1.55;color:#47536b}
+#main .crm-leads-workspace .crm-filter-toolbar{margin-bottom:14px;padding:14px;align-items:end}
+#main .crm-leads-workspace .crm-filter-toolbar :is(.crm-search,.lv-select-trigger,.crm-more-filters,.crm-clear){height:40px!important;min-height:40px!important}
+#main .crm-leads-workspace .crm-table-card table{min-width:1100px}
+#main .crm-table-card :is(td,th):first-child{display:table-cell;width:42px!important;padding:12px 4px!important;vertical-align:middle;text-align:center}
+#main .crm-table-card input[type=checkbox]{display:block;position:static;transform:none;margin:0 auto!important;width:16px!important;min-width:16px!important;height:16px!important;min-height:16px!important;padding:0!important;accent-color:#c5480d}
+#main .crm-table-card td{vertical-align:middle;height:78px;padding:10px 6px}
+#main .crm-table-card .crm-lead-name{display:block;height:auto;min-height:0;padding:0;margin:0 0 4px;text-align:left;color:#c5480d}
+#main .crm-table-card .crm-col-check{width:42px}
+#main .crm-table-card .crm-col-lead{width:19%}
+#main .crm-table-card .crm-col-owner{width:13%}
+#main .crm-table-card .crm-col-stage{width:12%}
+#main .crm-table-card .crm-col-actions{width:119px}
+#main .crm-table-card :is(.lv-select-trigger,.lv-date-trigger){padding:5px 8px!important;gap:4px!important;height:36px!important;min-height:36px!important;font-size:12px!important;border-radius:7px!important}
+#main .crm-table-card .lv-select-chevron{width:17px!important;height:18px!important;flex:0 0 17px!important;background:none!important}
+#main .crm-table-card .lv-select-value{font-size:12px!important}
+#main .crm-table-card td:nth-child(4) .lv-select-trigger{background:#f2f5f9!important;color:#2351ad!important}
+#main .crm-table-card .lead-row-actions{display:flex;flex-wrap:nowrap}
+@media(max-width:1180px){
+ #main .workspace[data-section=Accounts] form{grid-template-columns:1fr}
+ #main .crm-filter-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #main .crm-filter-toolbar .crm-search{grid-column:1/-1}
+ #main .crm-filter-toolbar>label:nth-of-type(3){display:grid}
+}
+@media(max-width:850px){
+ #main.admin-shell .crm-body{flex-direction:column}
+ #main.admin-shell .sidebar{position:absolute;inset:0 auto 0 0;width:min(300px,90%);height:100%;z-index:40}
+ #main.admin-shell .workspace{width:100%;padding:18px 14px 64px}
+ #main .workspace .card{padding:14px}
+ #main .workspace .two,#main .workspace .stats{grid-template-columns:minmax(0,1fr)}
+ #main .crm-leads-workspace .crm-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .crm-leads-workspace .crm-overview article:last-child{grid-column:1/-1}
+ #main .crm-leads-workspace .crm-filter-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .crm-filter-toolbar>label:nth-of-type(3){grid-column:1/-1}
+ #main .crm-mobile-leads article{background:white}
+ #main .workspace:is([data-section=Payments],[data-section=VirtualOffices],[data-section=Accounts]) .table-wrap :is(table,tbody,tr,td){display:block;min-width:0;width:100%}
+ #main .workspace:is([data-section=Payments],[data-section=VirtualOffices],[data-section=Accounts]) .table-wrap thead{display:none}
+ #main .workspace .table-wrap tr+tr{border-top:1px solid #dce3ee;margin-top:14px;padding-top:14px}
+ #main .workspace .table-wrap td[data-label]{display:grid!important;grid-template-columns:84px minmax(0,1fr);gap:8px;white-space:normal;overflow-wrap:anywhere;padding:8px 0;border:0}
+ #main .workspace .table-wrap td[data-label]:before{content:attr(data-label);font-size:12px;color:#65748b}
+}
+#main .workspace[data-section=Accounts] form label:has(input:is([type=email],[name=reference])){grid-column:1/-1}
+#main .workspace[data-section=Accounts] form>button{border-color:#c5480d}
+#main .workspace[data-section=Accounts] form>button:hover{background:#c5480d}
+#main .workspace .crm-table-card button.crm-lead-name{color:#c5480d!important}
+#main .workspace .crm-table-card button.crm-lead-name:hover{text-decoration:underline}
+#main .workspace .crm-table-card .lv-select-chevron{color:#47597a!important}
+#main .workspace :is(button,input,a):focus-visible{outline:2px solid #0e1b36;outline-offset:2px}

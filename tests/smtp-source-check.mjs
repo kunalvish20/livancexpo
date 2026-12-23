@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const live=read('server/live.js');
+assert.match(live,/smtpConfigured,smtpSend/);
+assert.doesNotMatch(live,/api\.resend\.com|RESEND_API_KEY/);
+assert.match(live,/router\.post\('\/admin\/payment-receipt\/:id\/email'/);
+assert.match(live,/paymentDocument\(order\)/);
+assert.match(live,/await asAdmin\(req\)/);
+const mail=read('server/smtp-mailer.js');
+assert.match(mail,/requireTLS:port===587/);
+assert.match(mail,/secure:port===465/);
+assert.match(mail,/SMTP_SEND_INTERVAL_MS/);
+assert.doesNotMatch(mail,/rejectUnauthorized\s*:\s*false/);
+assert.match(read('client/src/crm.jsx'),/Email receipt/);
+console.log('PASS: SMTP-only mail source, TLS configuration, CRM receipt action and verified-order guard.');

@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+const src=readFileSync(new URL('../client/src/crm.jsx',import.meta.url),'utf8');
+const css=readFileSync(new URL('../client/src/crm-redesign.css',import.meta.url),'utf8');
+assert.match(src,/tab!==['"]Leads['"]&&<div className="titlebar admin-title"/, 'Generic admin titlebar should be omitted for Leads');
+assert.equal((src.match(/<LeadsWorkspace leads=/g)||[]).length,1,'Render Leads workspace once');
+assert.equal((src.match(/<header className="crm-leads-header"/g)||[]).length,1,'Only one Leads header');
+assert.match(src,/onBulkEmail=\{\(\)=>BM\(v=>!v\)\}/,'Bulk email button must retain existing behavior');
+assert.match(src,/<colgroup>.*crm-col-actions.*<\/colgroup>/s,'Columns need stable proportions');
+assert.match(src,/\{!board&&<div className="crm-mobile-leads">/,'Mobile cards must not duplicate Board view');
+assert.match(css,/\.crm-col-followup\{width:14%\}/,'Follow-up column needs room for calendar');
+assert.match(css,/@media\(max-width:560px\)/,'Narrow mobile layouts must be defined');
+console.log('PASS: Leads header, single workspace, bulk email, aligned columns, mobile view source checks');

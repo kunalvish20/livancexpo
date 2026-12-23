@@ -1,0 +1,25 @@
+/* Day Pass booking: matching desktop screenshot structure, responsive on mobile. */
+.lv-day-booking{padding:12px 0 68px;background:#fff;color:#19273d}
+.lv-day-booking .wrap{max-width:1180px}
+.lv-dp-split{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:32px;align-items:start}
+.lv-dp-main h2{font-weight:700;font-size:17px;line-height:1.35;font-family:inherit;margin:28px 0 12px;color:#1b2a43}
+.lv-dp-picker{display:inline-flex;gap:3px;background:#f4f6f8;border-radius:32px;padding:4px;margin:2px 0 10px}
+.lv-dp-picker button{border:0;background:transparent;border-radius:28px;padding:12px 14px;font:500 13px inherit;cursor:pointer;color:#555f70}
+.lv-dp-picker button.is-selected{background:#fff;box-shadow:0 1px 5px #00000015;color:#142039}
+.lv-dp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.lv-dp-day{min-height:76px;border:1px solid #d9dfe5;border-radius:10px;background:#fff;color:#213049;cursor:pointer;display:grid;place-items:center;gap:1px;padding:8px 3px}
+.lv-dp-day span{font-size:11px;color:#6b7788}.lv-dp-day strong{font-size:17px}.lv-dp-day.is-selected{background:#fff4e9;border-color:#db6924}
+.lv-dp-day:focus-visible,.lv-dp-picker button:focus-visible,.lv-dp-button:focus-visible,.lv-dp-quantity button:focus-visible{outline:3px solid #ea9a60;outline-offset:2px}
+.lv-dp-quantity{height:44px;border:1px solid #d9dfe5;border-radius:26px;display:flex;align-items:center;gap:20px;padding:0 14px}
+.lv-dp-quantity button{border:0;background:none;color:#1c2b44;font-size:18px;cursor:pointer}.lv-dp-quantity output{font-weight:700}
+.lv-dp-note{font-size:12px;line-height:1.55;color:#677185;margin:11px 0 0}
+.lv-dp-photo{width:100%;max-height:470px;object-fit:cover;aspect-ratio:1.45;border-radius:14px;display:block}
+.lv-dp-summary{position:sticky;top:94px;border:1px solid #e2e5e9;border-radius:15px;padding:25px 22px;margin-top:84px;background:#fff}
+.lv-dp-eyebrow{color:#a9663c;letter-spacing:.14em;font-size:11px;font-weight:700}.lv-dp-summary h3{margin:14px 0 5px;font-size:15px}.lv-dp-summary>p:not(.lv-dp-note){font-size:13px;color:#667181;margin:0 0 22px}
+.lv-dp-cost{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:13px}.lv-dp-cost strong{font-weight:600}
+.lv-dp-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6e8eb;margin:14px 0 14px;padding-top:16px;font-size:18px}
+.lv-dp-button{display:flex;align-items:center;justify-content:center;background:#df6b29;color:#fff!important;border-radius:40px;min-height:47px;font-weight:700;font-size:14px;text-decoration:none!important;transition:background .18s ease}
+.lv-dp-button:hover{background:#bc501c}.lv-dp-button[aria-disabled=true]{opacity:.55;pointer-events:none}
+@media(max-width:850px){.lv-dp-split{grid-template-columns:1fr}.lv-dp-summary{position:static;margin-top:0}.lv-dp-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.lv-dp-picker{max-width:100%;display:flex}.lv-dp-picker button{flex:1;padding:10px 8px;font-size:11px}.lv-dp-day{min-height:64px}.lv-dp-summary{padding:19px}}
+@media(prefers-reduced-motion:reduce){.lv-dp-button{transition:none}}

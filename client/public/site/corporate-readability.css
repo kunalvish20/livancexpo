@@ -1,0 +1,93 @@
+/* Final foreground/contrast contract. Layout rules are deliberately untouched. */
+html{color-scheme:only light;background:#fff}
+body{font-family:var(--f-body);color:var(--body-ink);background:#fff}
+button,input,select,textarea{font-family:inherit}
+.editorial-site :is(h1,h2,h3,h4,h5,h6,.plan-name,.plan-price,.workspace-name,.faq summary,.brand-word,.nav,.member-link){color:var(--brand-ink);-webkit-text-fill-color:currentColor}
+.editorial-site .has-image .wc-hero-title h1{color:white;text-shadow:0 1px 4px #0003}
+.editorial-site :is(.plan-name,.plan-price,.plan-location,.plan-features,.plan-period){-webkit-text-fill-color:currentColor}
+.editorial-site .plan-name a{color:inherit}
+.editorial-site :is(.plan-period,.eyebrow,.workspace-index,.centre-index){color:var(--brand-action)}
+.editorial-site .home-hero .booking-tabs button{color:var(--brand-ink)}
+.editorial-site .home-hero .booking-tabs button[aria-selected=true]{color:var(--brand-blue)}
+.editorial-site .site-footer .footer-wordmark{color:var(--brand-ink)}
+.editorial-site .site-footer{border-top:1px solid var(--border);background:var(--blue-soft);color:var(--body-ink)}
+.editorial-site .site-footer a{color:var(--brand-ink);-webkit-text-fill-color:currentColor}
+.editorial-site .site-footer h6{color:var(--brand-ink);-webkit-text-fill-color:currentColor}
+.editorial-site .site-footer p{color:var(--body-ink);-webkit-text-fill-color:currentColor}
+.editorial-site :is(.field,.booking-fields) :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea),.editorial-site .booking-date-trigger{color:var(--brand-ink);-webkit-text-fill-color:currentColor;background-color:#fff}
+::placeholder{color:var(--muted-ink);opacity:1}
+input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-text-fill-color:var(--brand-ink);box-shadow:0 0 0 1000px #fff inset}
+@media(forced-colors:active){.editorial-site :is(h1,h2,h3,h4,h5,h6,.plan-name,.plan-price,.workspace-name,.faq summary,.brand-word,.nav,.member-link){-webkit-text-fill-color:currentColor}}
+
+/* Header dropdown: clear choices and a visible current page. */
+.editorial-site .site-header .nav .menu .panel{
+  top:calc(100% + 8px);
+  left:0;
+  width:max-content;
+  min-width:338px;
+  max-width:min(360px,calc(100vw - 32px));
+  gap:2px;
+  padding:12px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 18px 42px rgba(23,23,23,.14),0 4px 12px rgba(23,23,23,.06);
+  z-index:60;
+}
+.editorial-site .site-header .nav .menu .panel::before{
+  content:"";
+  position:absolute;
+  top:-9px;
+  left:0;
+  right:0;
+  height:9px;
+}
+.editorial-site .site-header .nav .menu .panel>a{
+  display:flex;
+  align-items:center;
+  min-height:54px;
+  padding:13px 16px;
+  border-radius:11px;
+  color:var(--brand-ink);
+  font-size:17px;
+  font-weight:500;
+  line-height:1.35;
+  text-decoration:none;
+  white-space:normal;
+}
+.editorial-site .site-header .nav .menu .panel>a[aria-current="page"]{
+  background:var(--blue-muted);
+  color:var(--brand-blue);
+  font-weight:600;
+}
+.editorial-site .site-header .nav .menu .panel>a:hover,
+.editorial-site .site-header .nav .menu .panel>a:focus-visible{
+  background:var(--blue-muted);
+  color:var(--brand-blue);
+  text-decoration:none;
+}
+.editorial-site .site-header .nav .menu .panel>a:focus-visible{
+  outline:2px solid var(--brand-blue);
+  outline-offset:-2px;
+}
+.editorial-site .site-header .nav .menu:last-of-type .panel{
+  left:auto;
+  right:0;
+}
+@media(forced-colors:active){
+  .editorial-site .site-header .nav .menu .panel>a[aria-current="page"]{outline:1px solid Highlight}
+}
+
+/* Keep the main header and hero actions legible on their brand backgrounds. */
+.editorial-site .site-header .btn-primary,
+.editorial-site .home-hero .btn-primary{color:#fff}
+.editorial-site .home-hero .wc-hero-title .btn-primary{
+  background:var(--brand-orange);
+  border-color:var(--brand-orange);
+}
+.editorial-site .site-header .btn-primary:hover,
+.editorial-site .home-hero .btn-primary:hover{
+  background:#d95f0e;
+  border-color:#d95f0e;
+  color:#000;
+}

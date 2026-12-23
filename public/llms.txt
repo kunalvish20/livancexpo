@@ -1,0 +1,31 @@
+# Livance
+
+> Livance runs coworking centres in Delhi and Gurgaon, India. It offers dedicated seats, private cabins, day passes, meeting rooms, virtual offices and business addresses. The pages below describe the currently published services, locations and ways to contact the team.
+
+## Workspaces and bookings
+
+- [Workspace options](https://livance.co.in/workspaces): Compare the available workspace types.
+- [Dedicated seats](https://livance.co.in/dedicated-seats): Desks for individuals and teams.
+- [Meeting rooms](https://livance.co.in/meeting-rooms): Rooms available by the hour.
+- [Day passes](https://livance.co.in/day-pass): A desk for a single day.
+- [Gallery](https://livance.co.in/gallery): Photos of the centres.
+
+## Virtual offices
+
+- [Virtual office overview](https://livance.co.in/virtual-office): Address services in Delhi and Gurgaon.
+- [Company registration](https://livance.co.in/virtual-office/company-registration): Registered office address details.
+- [GST registration](https://livance.co.in/virtual-office/gst-registration): Place of business address details.
+
+## Locations
+
+- [All centres](https://livance.co.in/locations): Compare the two locations.
+- [Gurgaon, NH-8](https://livance.co.in/locations/nh-8): Gurgaon centre details.
+- [Delhi, Ghitorni](https://livance.co.in/locations/ghitorni): Delhi centre details.
+
+## Company and contact
+
+- [Home](https://livance.co.in/): Overview of Livance and its services.
+- [Contact Livance](https://livance.co.in/contact): Enquiries and site visits.
+- [Privacy](https://livance.co.in/privacy-policy)
+- [Terms](https://livance.co.in/terms)
+- [Refunds and cancellations](https://livance.co.in/refund-policy)

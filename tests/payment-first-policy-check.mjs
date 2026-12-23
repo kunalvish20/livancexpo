@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const load=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const d=load('server/digio.js'),g=load('server/guest-checkout.js'),w=load('server/catalogue-cache.js'),webhook=load('server/checkout.js');
+const sql=load('sql/018_payment_first_virtual_office.sql'),migration=load('sql/020_guest_document_worker.sql');
+assert.ok(d.includes("paidOrder.status!=='paid'")&&d.includes('paidOrder.razorpay_payment_id'),'Digio KYC requires captured paid order');
+assert.ok(d.includes('equalHash(paidOrder.guest_claim_hash,sha(secret))'),'Digio KYC requires guest claim secret');
+assert.ok(d.includes('selection:paidOrder.selection')&&d.includes('billing:paidOrder.billing'),'KYC uses immutable paid plan');
+assert.ok(sql.includes('PAYMENT FIRST')&&!sql.includes("raise exception 'Verified Digio KYC is required"),'SQL checkout not KYC gated');
+assert.ok(g.includes('readCatalogue(db)')&&w.includes('pending'),'Catalogue singleflight');
+assert.ok(g.includes('livance_pending_guest_document_ids')&&migration.includes('email_status'),'Durable worker and SQL migration');
+assert.ok(webhook.includes('ensureGuestDocument(latest)')&&g.includes('livance_pending_guest_document_ids'),'Webhook immediate attempt and durable recovery worker');
+console.log('PASS: Paid-order KYC gate, backend-derived identity, guest authorization, catalogue dedupe and scheduled documents (source assertions only).');

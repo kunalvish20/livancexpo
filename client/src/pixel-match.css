@@ -1,0 +1,12 @@
+html,body,#root{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden}*{box-sizing:border-box}.livance-preview{position:fixed;inset:0;background:#ffffff}.livance-frame{width:100%;height:100%;border:0;display:block}.livance-error{padding:32px;font:16px system-ui,sans-serif;color:#0e1b36}
+.live-banner,.live-alert{position:fixed;z-index:10000;left:50%;transform:translateX(-50%);top:6px;max-width:min(95vw,1050px);background:#0e1b36;color:#ffffff;font:600 12px/1.4 system-ui,sans-serif;padding:9px 17px;border-radius:8px;box-shadow:0 4px 18px #0e1b3633;text-align:center;pointer-events:none}
+.live-alert{top:auto;bottom:14px;background:#c5480d}
+
+html.crm-mode,html.crm-mode body,html.crm-mode #root{height:auto;min-height:100%;overflow:visible}
+
+/* Paid-booking recovery is a confirmation, never a payment failure. */
+.live-alert.live-payment-saved{background:#f0faf3;color:#166534;border:1px solid #bbebcb;box-shadow:0 5px 20px #123f2514;font-size:14px;font-weight:650;padding:12px 22px;max-width:min(94vw,460px);pointer-events:none;}
+html:has(.onboarding-shell),body:has(.onboarding-shell),#root:has(.onboarding-shell){height:auto;overflow:auto}
+.livance-preview:has(.demo-banner){display:flex;flex-direction:column}
+.demo-banner{flex:none}
+.livance-preview:has(.demo-banner) .livance-frame{min-height:0;flex:1}

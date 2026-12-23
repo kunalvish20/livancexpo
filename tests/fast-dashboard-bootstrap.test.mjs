@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const bridge=readFileSync('client/src/live-bridge.js','utf8');
+const site=readFileSync('client/public/reference/livance-public.html','utf8');
+assert.match(bridge,/const memberDashboard=window\.location\.pathname\.startsWith\('\/dashboard'\)/);
+assert.match(bridge,/memberDashboard\|\|loginOnly\?Promise\.resolve\(\{version:0,data:null\}\)/);
+assert.match(bridge,/memberDashboard\|\|loginOnly\?Promise\.resolve\(\{enabled:false\}\)/);
+assert.match(bridge,/const identityPromise=guestBookingRoute\?Promise\.resolve\(null\):currentIdentity\(\)/);
+assert.match(bridge,/if\(identity && sessionStorage\.getItem\('livance-pending-claim'\)\)await claimPendingAfterAuth\(identity\)/);
+assert.match(site,/lv-account-skeleton/);
+assert.doesNotMatch(site,/Loading your account and latest information/);
+console.log('PASS: authenticated dashboard skips unrelated bootstrap APIs, preserves account claim authorization, renders safe skeleton.');

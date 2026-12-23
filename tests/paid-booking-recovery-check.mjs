@@ -1,0 +1,26 @@
+// Regression checks: captured payment must never look like a failed payment.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=(file)=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const bridge=read('client/src/live-bridge.js');
+const checkout=read('server/guest-checkout.js');
+const guest=read('client/public/site/guest-payment.js');
+const login=read('client/public/reference/livance-public.html');
+const app=read('client/src/main.jsx');
+const styles=read('client/src/pixel-match.css');
+const digio=read('server/digio.js');
+assert.ok(bridge.includes("Your payment is saved.")&&bridge.includes('PURCHASING_EMAIL_REQUIRED'),'Customer only sees the calm confirmation');
+assert.ok(!bridge.includes('Account linking needs attention:'),'Backend account errors must never be shown after payment');
+assert.ok(bridge.includes("sessionStorage.removeItem('livance-pending-claim')"),'Successful claim clears local token');
+assert.ok(bridge.includes('pendingClaimNotices'),'Repeated claims do not duplicate banners');
+assert.ok(checkout.includes('paidStatus(row)')&&checkout.includes('guestAccess(row,secret)'),'Paid status and claim token verified on server');
+assert.ok(checkout.includes('PURCHASING_EMAIL_REQUIRED')&&checkout.includes('EMAIL_CONFIRMATION_PENDING'),'Correct email and email confirmation still required');
+assert.ok(checkout.includes('livance_claim_guest_checkout'),'Database performs atomic account linking and fulfillment');
+assert.ok(!checkout.includes('Confirm your purchasing email in Supabase Auth'),'No technical auth terms in claim error');
+assert.ok(guest.includes('store(order.id,intent.token,customer.email)'), 'Purchase email persisted with recovery claim');
+assert.ok(guest.includes('alreadyPaid()')&&guest.includes('livance-last-paid-order')&&guest.includes('markPaid(order.id)'), 'A confirmed payment prevents duplicate Razorpay checkout in the same tab');
+assert.ok(login.includes("sessionStorage.getItem('livance-pending-claim')"),'Login and signup pre-fill purchase email');
+assert.ok(app.includes('live-payment-saved')&&styles.includes('.live-alert.live-payment-saved'),'Paid banner is a calm success status');
+assert.ok(digio.includes("{method:'POST'}")&&digio.includes('providerMinGap=12000'),'Digio status retrieval and anti-spam guard kept');
+console.log('PASS: Paid checkout message, recovery, confirmed-email guard, Digio safety and UX wiring.');
+console.log('NOTE: Source tests only; actual Supabase account linking, Digio and Razorpay must be exercised with sandbox credentials.');

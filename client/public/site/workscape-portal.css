@@ -1,0 +1,37 @@
+/* The embedded member/checkout application retains its original field and payment hooks. */
+:root,:root[data-theme=light]{color-scheme:only light;--bg:#fff;--alt:var(--blue-soft);--surface:#fff;--surface-2:var(--blue-muted);--line:var(--border);--line-2:#b9c3d2;--ink:var(--brand-ink);--muted:var(--muted-ink);--soft:var(--muted-ink);--orange:var(--brand-blue);--orange-ink:var(--brand-action);--orange-tint:var(--orange-soft);--green:var(--brand-blue);--green-tint:var(--blue-soft);--red:var(--brand-action);--red-tint:var(--orange-soft);--amber:var(--brand-action);--amber-tint:var(--orange-soft);--sky:var(--brand-blue);--sky-tint:var(--blue-muted);--navy:var(--brand-blue);--inv-bg:var(--brand-blue);--inv-fg:#fff;--header-bg:#fff;--err-line:#c5480d;--ok-line:var(--border);--danger-line:#c5480d;--ph-a:var(--blue-soft);--ph-b:var(--blue-muted);--ph-c:var(--blue-soft);--ph-d:var(--blue-muted);--ph-line:rgba(14,27,54,.05);--alt-end:var(--blue-soft);--pill-bg:var(--blue-soft);--pill-fg:var(--brand-ink);--eyebrow:var(--brand-action);--accent-2:var(--brand-blue);--footer-bg:var(--brand-blue);--field-bg:#fff;--serp-link:var(--brand-blue);--shadow:var(--shadow-sm);--r:10px;--lv-control-bg:#fff;--lv-control-border:var(--border);--lv-control-ink:var(--brand-ink);--lv-control-muted:var(--muted-ink);--lv-control-accent:var(--brand-action);--lv-control-tint:var(--orange-soft);--lv-control-focus:var(--brand-blue)}
+body{background:white;color:var(--brand-ink)}.btn-primary{background:var(--brand-blue);color:white;border-color:var(--brand-blue);box-shadow:none}.btn-primary:hover{background:#0e1b36}.btn,.card,.auth-aside,.auth-panel{border-radius:10px}.auth-aside{background-image:linear-gradient(180deg,rgba(14,27,54,.06),rgba(14,27,54,.92)),url('/site/gh-workspace.webp')}.dashboard-hero{background:var(--brand-blue)}.dashboard-hero p,.dashboard-hero .eyebrow{color:white}.dashboard-hero .eyebrow:before{content:'• ';color:var(--brand-orange)}[data-theme-set]{display:none}.brand-word i,.brand-copy>span{color:var(--brand-orange)}:focus-visible{outline-color:var(--brand-blue)}
+
+/* The portal's filled blue actions also turn orange on hover. */
+.btn-primary:hover:not([disabled]),
+.btn-dark:hover:not([disabled]){
+  background:var(--brand-orange);
+  border-color:var(--brand-orange);
+  color:#fff;
+  filter:none;
+}
+
+/* Give checkout signage options enough space for their preview, price, and details. */
+.sign-card .price b{font-size:1.35rem}
+#vo .signs{grid-template-columns:minmax(0,1fr);gap:16px}
+#vo .sign-card{grid-template-columns:clamp(180px,31%,230px) minmax(0,1fr);gap:0;align-items:stretch;min-width:0;border-color:var(--border);border-radius:14px;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+#vo .sign-card:hover{border-color:var(--brand-blue);box-shadow:var(--shadow-sm)}
+#vo .sign-card:has(input:checked){border-color:var(--brand-blue);background:var(--blue-soft);box-shadow:0 0 0 2px var(--blue-muted)}
+#vo .sign-card:has(input:focus-visible){outline:3px solid var(--brand-blue);outline-offset:3px}
+#vo .sign-stage{aspect-ratio:auto;min-height:220px}
+#vo .sign.a4{width:46%}
+#vo .sign.sunboard,#vo .sign.metal{width:78%}
+#vo .sign-card .sc-body{align-content:center;gap:12px;min-width:0;padding:20px 24px}
+#vo .sign-card .sc-body>.between{align-items:center;gap:10px}
+#vo .sign-card .sc-body>.between .row{min-width:0;align-items:center}
+#vo .sign-card .sc-body>.between b{font:700 1.1rem/1.25 var(--f-display)}
+#vo .sign-card input{width:20px;height:20px;flex:none;accent-color:var(--brand-blue)}
+#vo .sign-card .price{padding-bottom:12px;border-bottom:1px solid var(--border)}
+#vo .sign-card .price b{font-size:1.65rem}
+#vo .sign-card .price span{font-size:.88rem}
+#vo .sign-card .spec{grid-template-columns:80px minmax(0,1fr);gap:7px 14px;font-size:.84rem;line-height:1.45}
+#vo .sign-card .spec dd{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){#vo .sign-card{grid-template-columns:minmax(0,1fr)}#vo .sign-stage{min-height:180px;aspect-ratio:16/9}#vo .sign-card .sc-body{padding:20px}#vo .sign-card .spec{grid-template-columns:76px minmax(0,1fr)}}
+
+/* Explicit readable foregrounds on light transactional surfaces. */
+body{font-family:var(--f-body);color:var(--body-ink)}h1,h2,h3,h4,h5,h6{font-family:var(--f-display)}.card :is(h1,h2,h3,h4,h5,h6,.price,.total),.auth-panel :is(h1,h2,label),.field label{color:var(--brand-ink);-webkit-text-fill-color:currentColor}.field :is(input:not([type=checkbox],[type=radio],[type=hidden]),textarea,select){color:var(--brand-ink);-webkit-text-fill-color:currentColor;background-color:white}::placeholder{color:var(--muted-ink);opacity:1}input:-webkit-autofill{-webkit-text-fill-color:var(--brand-ink);box-shadow:0 0 0 1000px white inset}.auth-aside :is(h1,h2,h3,p),.dashboard-hero :is(h1,h2,h3,p){color:white}.site-footer{background:var(--footer-bg,#0e1b36)}.site-footer :is(h1,h2,h3,h4,h5,h6,a,p){color:white;-webkit-text-fill-color:currentColor}[data-theme-set]{display:none!important}

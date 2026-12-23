@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {masterOptions,solutionKey,centreKey,STAGES,SOLUTIONS,CENTRES,SOURCES} from '../shared/crm-options.js';
+import {renderPage,pages,settings} from '../scripts/build-site.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+assert.deepEqual(masterOptions('solution',[]),SOLUTIONS);assert.deepEqual(masterOptions('centre',[]),CENTRES.map(x=>x[0]));assert.deepEqual(masterOptions('source',[]),SOURCES);assert(STAGES.includes('negotiation'));
+assert.equal(solutionKey('dedicated_desk'),'Dedicated seat');assert.equal(centreKey('ghitorni'),'delhi');assert(masterOptions('source',[{source:'/virtual-office'}]).includes('/virtual-office'));
+assert.equal(read('client/src/uniform-select.js'),read('client/public/site/uniform-select.js'));assert.match(read('client/src/crm.jsx'),/masterOptions\(k,leads\)/);assert.match(read('client/src/crm.jsx'),/function LeadEditor/);assert.match(read('client/src/crm.jsx'),/function RevenueTargets/);assert.match(read('client/src/crm.jsx'),/function SupportTickets/);
+const migration=read('sql/014_crm_workflow.sql');assert(read('sql/SETUP_ALL.sql').endsWith(migration));assert(!migration.includes('\ufeff'));assert.match(migration,/public.is_admin\(\) or \(owner_id is null/);assert.match(migration,/lead_kind='new'/);
+for(const page of pages){const html=renderPage(page);assert.equal((html.match(/<h1\b/g)||[]).length,1);assert(html.includes('uniform-select-auto.js'));assert(html.includes(`rel="canonical" href="${settings.domain+page.path}"`));}
+const home=renderPage(pages.find(p=>p.path==='/'),true);assert(home.includes('reference-hero-photo'));assert(home.includes('data-booking-finder'));assert(!renderPage(pages.find(p=>p.path==='/'),false).includes('reference-hero-photo')||settings.approvedPhotos);
+const dedicated=renderPage(pages.find(p=>p.path==='/dedicated-seats'),false);if(settings.approvedPhotos){assert.match(dedicated,/\/site\/dedicated-seats\.css/);assert.match(dedicated,/class="dedicated-gallery"/);assert.match(dedicated,/class="dedicated-centres"/);for(const f of ['cc-open-desks.webp','cc-cabin.webp','cc-meeting-room-a.webp','gh-workspace.webp','gh-boardroom.webp','gh-lounge.webp'])if(settings.approvedPhotoFiles.includes(f))assert(dedicated.includes('/site/'+f),f);}
+// Safari/Mac footer hardening: horizontal-overflow guard at all widths, pinned footer
+// contrast per surface, safe-area padding, and vh fallbacks before svh/dvh units.
+const workscapeCss=read('client/public/site/workscape.css');assert.match(workscapeCss,/html\{[^}]*overflow-x:hidden;overflow-x:clip\}/);assert.match(workscapeCss,/body\{[^}]*overflow-x:hidden;overflow-x:clip\}/);assert.match(workscapeCss,/\.site-footer\{[^}]*padding:60px 0 calc\(20px \+ env\(safe-area-inset-bottom/);assert.match(workscapeCss,/\.site-footer (a|h6)\{[^}]*-webkit-text-fill-color:currentColor\}/);
+assert.match(read('client/public/site/corporate-readability.css'),/\.editorial-site \.site-footer\{[^}]*background:var\(--blue-soft\);color:var\(--body-ink\)\}/);
+const liveMobileCss=read('client/public/site/live-mobile.css');assert.match(liveMobileCss,/html\{min-height:100%;overflow-x:hidden;overflow-x:clip\}/);assert.match(liveMobileCss,/body>\.site-footer\{[^}]*padding-bottom:env\(safe-area-inset-bottom/);assert.match(liveMobileCss,/#app>\.site-footer\{[^}]*padding-bottom:env\(safe-area-inset-bottom/);
+assert.match(read('client/public/site/homepage.css'),/inline-enquiry-title"\]\{display:flex;align-items:center;min-height:100vh;min-height:100svh;min-height:100dvh/);
+assert.match(read('client/public/site/auth.css'),/min-height: calc\(100vh - 78px\);/);assert.match(read('client/public/site/auth.css'),/min-height: calc\(100vh - 64px\);/);
+assert.match(read('client/public/site/livance-refined.css'),/min-height:100vh;min-height:100svh;padding-block:40px/);
+assert.match(read('client/public/site/workscape-portal.css'),/\.site-footer\{background:var\(--footer-bg,#2563eb\)\}\.site-footer :is\([^)]*\)\{color:white;-webkit-text-fill-color:currentColor\}/);
+const referenceHtml=read('client/public/reference/livance-public.html');assert.match(referenceHtml,/-webkit-backdrop-filter:blur\(10px\);backdrop-filter:blur\(10px\)/);assert.match(referenceHtml,/html\{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip\}/);assert.match(referenceHtml,/\.site-footer\{[^}]*padding-bottom:env\(safe-area-inset-bottom,0px\)\}/);
+console.log('PASS: fixed empty filter master options, legacy aliases, shared control source, additive schema, restored home hero and 24 SEO routes. No hosted SQL execution.');

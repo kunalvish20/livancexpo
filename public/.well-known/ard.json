@@ -1,0 +1,22 @@
+{
+  "name": "Livance Coworking",
+  "url": "https://livance.co.in",
+  "sitemap": "https://livance.co.in/sitemap.xml",
+  "llms": "https://livance.co.in/llms.txt",
+  "booking": "https://livance.co.in/book",
+  "contact": "https://livance.co.in/contact",
+  "entries": [
+    {
+      "identifier": "urn:air:livance.co.in:booking:skill",
+      "displayName": "Livance booking",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://livance.co.in/.well-known/agent-skills/livance-booking/SKILL.md",
+      "description": "How to book a meeting room, day pass, dedicated desk or virtual office with Livance in Delhi or Gurgaon.",
+      "representativeQueries": [
+        "Book a meeting room in Gurgaon",
+        "Get a coworking day pass near Ghitorni metro",
+        "Virtual office for GST registration in Delhi"
+      ]
+    }
+  ]
+}

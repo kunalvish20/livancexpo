@@ -1,0 +1,207 @@
+/* Livance product surfaces: booking, checkout, sign-in, onboarding, member area, admin.
+   Visual layer only. Fields, hooks, prices and requests are untouched. */
+:root,:root[data-theme=light]{
+ --bg:#fff;--alt:#f2f5f9;--alt-end:#f2f5f9;--surface:#fff;--surface-2:#f2f5f9;--line:#d9dfe8;--line-2:#b9c3d2;
+ --ink:#0e1b36;--muted:#47536b;--soft:#667289;
+ --orange:#c5480d;--orange-ink:#c5480d;--orange-tint:#fdf1ea;--accent-2:#c5480d;--eyebrow:#c5480d;
+ --green:#17603a;--green-tint:#eaf5ee;--ok-line:#b9dcc6;--red:#a3200d;--red-tint:#fdeeea;--err-line:#efc3b8;--danger-line:#efc3b8;--amber:#865200;--amber-tint:#fdf3df;
+ --sky:#0e1b36;--sky-tint:#f2f5f9;--navy:#0e1b36;--inv-bg:#0e1b36;--inv-fg:#fff;--header-bg:#fff;--footer-bg:#0e1b36;--field-bg:#fff;
+ --pill-bg:#f2f5f9;--pill-fg:#0e1b36;--serp-link:#0e1b36;
+ --brand-blue:#0e1b36;--brand-orange:#c5480d;--brand-action:#c5480d;--blue-soft:#f2f5f9;--blue-muted:#e3e9f1;--border:#d9dfe8;--body-ink:#47536b;--muted-ink:#47536b;
+ --f-display:'Livance Sans','Segoe UI',system-ui,sans-serif;--f-body:'Livance Sans','Segoe UI',system-ui,sans-serif;--f-mono:'Livance Sans','Segoe UI',system-ui,sans-serif;
+ --r:10px;--shadow:none;
+ --lv-control-accent:#c5480d;--lv-control-focus:#c5480d;--lv-control-tint:#f2f5f9;--lv-control-border:#b9c3d2;
+ --lv-control-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='m9 12 5 5 5-5' fill='none' stroke='%230e1b36' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+body{font-family:var(--f-body)!important;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-display)!important;font-weight:600!important;letter-spacing:-.018em!important;color:var(--ink)}
+.eyebrow,.crm-kicker,.onboarding-label,.auth-aside-label{display:none!important}
+a,button,input,select,textarea,.choice,.room,.slot,.card,.dashboard-metric{transition:background-color .16s,border-color .16s,color .16s,opacity .16s}
+
+@view-transition{navigation:auto}
+/* ===== Booking app ===== */
+#app>main{font-size:16px;line-height:1.6;color:var(--muted)}
+#app .wrap:not(.lv-header-wrap){max-width:1316px;padding-inline:18px}
+#app .lv-site-footer>.wrap{padding-inline:0}
+#app h1{font-size:clamp(34px,4.2vw,58px);font-stretch:112%;letter-spacing:-.032em!important;line-height:1.05}
+#app h2{font-size:clamp(22px,2vw,28px);font-stretch:106%}
+#app .page-head{padding-block:32px 24px}
+#app .crumbs{font-size:15px;color:var(--soft)}
+#app .lede{font-size:18px;color:var(--muted);max-width:56ch}
+#app .btn{min-height:50px;border-radius:6px;border-width:1px;padding:0 22px;font:600 16px/1.2 var(--f-body);white-space:normal}
+#app .btn-sm{min-height:44px;padding-inline:16px;font-size:15px}
+#app .btn-primary{background:var(--orange);border-color:var(--orange);color:#fff}
+#app .btn-primary:hover:not([disabled]),#app .btn-dark:hover:not([disabled]){background:var(--ink);border-color:var(--ink);color:#fff}
+#app .btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+#app .btn-ghost:hover{border-color:var(--ink)}
+#app .btn-primary[disabled]{background:#dbe2ec;border-color:#dbe2ec;color:#56627a;opacity:1}
+#app .link{color:var(--ink);font-weight:550;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1.5px;text-underline-offset:4px}
+#app .link:hover{color:var(--orange)}
+#app .muted{color:var(--muted)}#app .soft,#app .hint{color:var(--soft)}
+#app .small{font-size:15px}#app .xs,#app .hint{font-size:14px}
+#app .mono{font-variant-numeric:tabular-nums}
+#app .card{border:1px solid var(--line);border-radius:10px;box-shadow:none}
+#app main .split{gap:clamp(24px,4vw,64px)}
+#app .summary{border:0!important;border-radius:10px;background:var(--alt)!important;padding:30px;top:100px}
+#app .summary hr{border-color:var(--line-2)}
+#app .total,#app .summary .total{font-size:24px;color:var(--ink)}
+/* centre and plan switchers as underlined tabs */
+#app .seg{background:none;border-radius:0;padding:0;gap:0 32px;border-bottom:1px solid var(--line)}
+#app .seg a,#app .seg button{position:relative;min-height:48px;padding:12px 0;border-radius:0;font-size:17px;font-weight:600;color:var(--soft);background:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center}
+#app .seg :is(a,button):hover{color:var(--ink)}
+#app .seg [aria-current=true],#app .seg [aria-pressed=true]{color:var(--ink);background:none;box-shadow:inset 0 -3px 0 var(--orange)}
+/* choices, rooms, days, times */
+#app .choice{border:1px solid var(--line-2);border-radius:8px;padding:18px 20px;background:#fff!important}
+#app .choice:hover{border-color:var(--ink)}
+#app .choice b{color:var(--ink);font-weight:620}#app .choice .d{font-size:15px;color:var(--muted)}
+#app .choice .amt{font-size:16px;font-weight:600;color:var(--ink)}
+#app .choice:has(input:checked){border-color:var(--orange)!important;background:#fff!important;box-shadow:inset 0 0 0 1px var(--orange)}
+#app .room{border:1px solid var(--line-2);border-radius:8px;background:#fff;color:var(--muted);overflow:hidden;padding:0}
+#app .room:hover{border-color:var(--ink)}
+#app .room[aria-pressed=true]{background:#fff;border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+#app .room .room-body{padding:16px 18px 18px}
+#app .room b{font-size:18px;font-weight:620;color:var(--ink)}
+#app .room .seats{display:none}
+#app .rooms .room-body .between .mono{border:0;padding:0;background:none;font-size:16px;font-weight:600}
+#app .slot{min-height:48px;border:1px solid var(--line-2);border-radius:6px;color:var(--ink);font-size:15px;font-weight:550}
+#app .slot:hover:not([disabled]){border-color:var(--ink)}
+#app .slot.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+#app .slot.in{background:var(--orange-tint);border-color:var(--orange);color:var(--orange)}
+#app .slot[disabled]{background:var(--alt);border-color:var(--alt);color:#8b96a9}
+#app .photo{border-radius:4px}
+#app .photo figcaption{background:rgba(14,27,54,.78);border-radius:4px;font-size:14px}
+/* fields */
+#app .field label,#app .label{font-size:15px;font-weight:600;color:var(--ink)}
+#app :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea){min-height:52px;border:1px solid var(--line-2);border-radius:6px;font-size:16px;color:var(--ink)}
+#app input[type=checkbox],#app input[type=radio]{accent-color:var(--orange)}
+#app :is(input,select,textarea):focus-visible{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+#app .alert{border-radius:8px;font-size:15px}
+#app .pill{border-radius:4px;font-size:14px;font-weight:550;padding:4px 9px}
+/* step indicator */
+#app .stepper{gap:0 26px;border:0;background:none}
+#app .stepper span{border:0!important;background:none!important;border-radius:0;padding:10px 0;color:var(--soft);font-size:15px;font-weight:600;box-shadow:none}
+#app .stepper span.cur{color:var(--ink)!important;box-shadow:inset 0 -3px 0 var(--orange)}
+#app .stepper span i{background:var(--alt);color:var(--ink);border-radius:4px;font-style:normal}
+#app .stepper span.cur i{background:var(--orange);color:#fff}
+/* sign-in */
+#app .auth-screen{background:#fff;padding-block:clamp(24px,4vw,56px)}
+#app .auth-layout{max-width:1280px;gap:0}
+#app .auth-aside{border-radius:4px;min-height:620px;background:linear-gradient(0deg,rgba(8,16,34,.9),rgba(8,16,34,.18) 62%),url('/site/gh-workspace.webp') center/cover no-repeat,var(--ink)}
+#app .auth-aside-title{font-weight:600;font-stretch:110%;letter-spacing:-.03em;font-size:clamp(34px,3.6vw,52px);max-width:12ch}
+#app .auth-aside p{color:#e8edf6;font-size:17px}
+#app .auth-panel{border:0;border-radius:0;box-shadow:none;background:#fff}
+#app .auth-heading h1{font-size:clamp(32px,3.2vw,44px)}
+#app .auth-panel .seg{gap:28px}#app .auth-panel .seg a{flex:none}
+#app .auth-panel-foot{font-size:15px;justify-content:flex-start}
+#app .auth-panel-foot a{color:var(--ink);font-weight:600}
+/* member dashboard */
+#app .dashboard-hero{background:var(--ink);border-radius:10px;box-shadow:none}
+#app .dashboard-hero h1{color:#fff;font-size:clamp(28px,3vw,42px)}#app .dashboard-hero p{color:#c6cfdf}
+#app .dashboard-hero .btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+#app .dashboard-metric{border-radius:10px}#app .dashboard-metric:hover{transform:none;border-color:var(--ink);box-shadow:none}
+#app .dashboard-metric b{font-size:32px;font-weight:580;font-stretch:108%;color:var(--ink)}#app .dashboard-metric :is(span,small){font-size:15px;color:var(--soft)}
+#app .dash-nav{border:0!important;padding:0;background:none}
+#app .dash-nav :is(a,button){border-radius:6px;font-size:16px;font-weight:550;color:var(--muted);min-height:44px}
+#app .dash-nav a:hover{background:var(--alt)}
+#app .dash-nav a.on{background:var(--alt);color:var(--ink);box-shadow:inset 3px 0 0 var(--orange)}
+#app table th{font-size:14px;font-weight:600;color:var(--soft);text-transform:none;letter-spacing:0;background:none}
+#app table td{font-size:15px;color:var(--ink)}
+.workspace-load{background:var(--alt)!important}.workspace-load-card{border-radius:10px;border:0;box-shadow:none}
+.lv-quick-booking{font-family:var(--f-body)}.lv-quick-centres{background:none!important;border-radius:0!important}
+.lv-quick-placeholder,.lv-quick-photo,.lv-quick-summary,.lv-quick-row{border-radius:8px!important}
+/* dates inside the booking app */
+.livance-date-popup,.adm-calendar{font-family:var(--f-body)!important}
+@media(max-width:760px){
+ #app .summary{padding:22px}
+ #app .stepper{display:flex!important;gap:0 18px!important;grid-template-columns:none!important;overflow-x:auto;flex-wrap:nowrap}
+ #app .stepper span{font-size:15px!important;padding:8px 0!important;white-space:nowrap}
+ #app .auth-panel{padding:20px 0}
+}
+
+/* ===== Checkout, onboarding (React) ===== */
+body:has(.onboarding-shell){background:var(--alt)!important;font-family:var(--f-body)!important;color:var(--muted)!important;font-size:16px}
+.onboarding-header{padding:0 max(18px,calc((100vw - 1280px)/2))!important;min-height:76px;border-bottom:1px solid var(--line)!important;font-size:15px;font-weight:550;color:var(--muted)}
+.onboarding-header span{font-size:15px!important;color:var(--muted)}
+.onboarding-logo{font:750 25px/1 var(--f-body)!important;font-stretch:112%!important;letter-spacing:-.045em!important;color:var(--ink)!important}
+.onboarding-logo span{font-size:inherit!important;color:var(--orange)!important}
+.onboarding-card{width:min(720px,calc(100% - 36px))!important;border:0!important;border-radius:10px!important;box-shadow:0 30px 60px -40px rgba(14,27,54,.35)!important;padding:clamp(24px,4vw,48px)!important;line-height:1.6}
+.onboarding-card h1{font:600 clamp(28px,3.4vw,40px)/1.12 var(--f-display)!important;font-stretch:110%!important;letter-spacing:-.03em!important;color:var(--ink)!important;text-transform:none!important}
+.onboarding-card h2,.digio-panel h2{font:600 24px/1.25 var(--f-display)!important;color:var(--ink)!important}
+.onboarding-card a:not(.onboarding-account-link){color:var(--ink)!important;font-weight:550;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.onboarding-card nav{gap:24px!important;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.onboarding-card label{font-size:15px;font-weight:600;color:var(--ink)}
+.onboarding-card label.onboarding-consent,.onboarding-card label.digio-check{font-weight:450;font-size:16px;color:var(--muted)}
+.onboarding-card :is(input:not([type=checkbox]),select,.lv-select-trigger){min-height:52px!important;border:1px solid var(--line-2)!important;border-radius:6px!important;padding-inline:14px!important;font:500 16px var(--f-body)!important;color:var(--ink)}
+.onboarding-card input[type=checkbox]{accent-color:var(--orange)!important;width:20px!important;height:20px!important}
+.onboarding-card :is(input,select):focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.onboarding-card button:not(.lv-select-trigger),.onboarding-card .onboarding-account-link{min-height:54px;border-radius:6px!important;border:1px solid var(--orange)!important;background:var(--orange)!important;color:#fff!important;font:600 16px/1.2 var(--f-body)!important}
+.onboarding-card button:not(.lv-select-trigger):hover:not(:disabled),.onboarding-card .onboarding-account-link:hover{background:var(--ink)!important;border-color:var(--ink)!important}
+.onboarding-card button:not(.lv-select-trigger):disabled{background:#dbe2ec!important;border-color:#dbe2ec!important;color:#56627a!important;opacity:1!important}
+.onboarding-card button.outline,.onboarding-card button.onboarding-secondary{background:#fff!important;border-color:var(--line-2)!important;color:var(--ink)!important}
+.onboarding-card [role=alert]{padding:14px 16px;border-radius:8px;background:var(--red-tint);color:var(--red);border:1px solid var(--err-line)}
+.journey li{font:600 14px/1.35 var(--f-body)!important}
+.journey li span{border-radius:4px!important;background:var(--alt)!important;color:var(--ink)}
+.journey .done span{background:var(--green-tint)!important;color:var(--green)!important}.journey li.done:after{background:#b9dcc6!important}
+.journey [aria-current]{color:var(--ink)!important}.journey [aria-current] span{background:var(--orange)!important;color:#fff!important;box-shadow:none!important}
+.pay-confirm{border-radius:8px!important}
+
+/* ===== Notices ===== */
+.live-banner,.live-alert{font:550 15px/1.45 var(--f-body)!important;border-radius:8px!important;box-shadow:0 20px 40px -16px rgba(14,27,54,.4)!important;padding:13px 20px!important}
+.live-banner{background:var(--ink)!important}
+.live-alert:not(.live-payment-saved){background:var(--red)!important}
+
+/* ===== Admin and account (React) ===== */
+.crm-mode body,.crm-mode #root{font-family:var(--f-body)!important;color:var(--ink)}
+.crm-mode #main :is(button,input,select,textarea,table){font-family:var(--f-body)!important}
+.crm-mode #main .sidebar{background:var(--ink)!important;border:0!important;padding:22px 12px!important}
+.crm-mode #main .sidebar .admin-profile{background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.16)!important;border-radius:0!important;padding:0 10px 18px!important}
+.crm-mode #main .sidebar .admin-profile strong{color:#fff!important;font-size:16px!important}
+.crm-mode #main .sidebar :is(small,.nav-group p){color:#9aa8c2!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
+.crm-mode #main .sidebar button{background:none!important;border:0!important;border-radius:6px!important;color:#d3dbe9!important;font-size:15px!important;font-weight:520!important;min-height:42px!important;padding:8px 10px!important;box-shadow:none!important}
+.crm-mode #main .sidebar button:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.crm-mode #main .sidebar button.selected{background:rgba(255,255,255,.13)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--lx-orange-lit)!important}
+.crm-mode #main .sidebar button svg{color:inherit!important}
+.crm-mode #main .sidebar a{color:#d3dbe9!important;font-size:15px}
+.crm-mode #main .workspace{background:var(--alt)!important}
+.crm-mode #main .workspace h1{font-size:32px!important;font-stretch:108%;letter-spacing:-.025em!important}
+.crm-mode #main .workspace h2{font-size:19px!important}
+.crm-mode #main .workspace p.muted{font-size:15px}
+.crm-mode #main .workspace :is(.stats article,.card,.crm-overview article,.crm-filter-toolbar,.crm-table-card){border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
+.crm-mode #main .workspace :is(.stats,.crm-overview) article{border-top:1px solid var(--line)!important}
+.crm-mode #main .workspace :is(.stats,.crm-overview) :is(small,span){font-size:14px!important;text-transform:none!important;letter-spacing:0!important;color:var(--soft)!important;font-weight:500!important}
+.crm-mode #main .workspace :is(.stats,.crm-overview) strong{font-size:30px!important;font-weight:580!important;font-stretch:108%;letter-spacing:-.02em;color:var(--ink)!important}
+.crm-mode #main .workspace .stats strong.overdue{color:var(--red)!important}
+.crm-mode #main .workspace th{font-size:14px!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;color:var(--soft)!important;background:#fff!important;border-bottom:1px solid var(--line)!important}
+.crm-mode #main .workspace td{font-size:15px!important}
+.crm-mode #main .workspace td small,.crm-mode #main .workspace .crm-contact{font-size:14px!important;color:var(--soft)!important}
+.crm-mode #main .workspace :is(tr:hover,tbody tr:hover){background:#f8fafc!important}
+.crm-mode #main .workspace :is(.links,.actions,.crm-header-actions,form) button,.crm-mode .auth button[type=submit]{border-radius:6px!important;font-size:15px!important;font-weight:600!important}
+.crm-mode #main .workspace button:not(.secondary,.text,.crm-lead-name,.lead-icon-button,.lv-select-trigger,[role=menuitem],.crm-search button,.date-trigger,[class*=date],[class*=calendar]):where(:not([class*=day])){background:var(--orange);border-color:var(--orange);color:#fff}
+.crm-mode #main .workspace button.secondary{background:#fff!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;border-radius:6px!important}
+.crm-mode #main .workspace button.secondary:hover:not(:disabled){border-color:var(--ink)!important}
+.crm-mode #main .workspace button.active{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important;border-radius:6px!important}
+.crm-mode #main .workspace button.text{background:none!important;border:0!important;color:var(--orange)!important;font-size:15px!important;font-weight:600!important}
+.crm-mode #main .workspace .crm-lead-name{color:var(--ink)!important;font-size:16px!important;font-weight:620!important}
+.crm-mode #main .workspace .crm-lead-name:hover{color:var(--orange)!important}
+.crm-mode #main .workspace :is(.crm-filter-toolbar,.crm-advanced-filters) label,.crm-mode #main .workspace form label{font-size:14px!important;font-weight:600!important;color:var(--ink)!important}
+.crm-mode #main .workspace :is(input:not([type=checkbox],[type=radio]),textarea){font-size:15px!important;border-color:var(--line-2);border-radius:6px!important}
+.crm-mode #main .workspace :is(.crm-table-card,.crm-filter-toolbar,.crm-advanced-filters,.crm-selection-toolbar) .lv-select-trigger{min-height:42px!important;font-size:15px!important}
+.crm-mode #main .day-row strong{font-size:16px}.crm-mode #main .day-row small{font-size:14px!important}
+.crm-mode #main .workspace :is(.pill,.badge,.stage-badge){font-size:14px!important;border-radius:4px!important}
+.crm-mode .admin-mobile-nav button{border-radius:6px!important;font-size:15px!important}
+.crm-mode .auth .card,.crm-mode .auth-photo{border-radius:8px!important}
+.crm-mode :is(input,button,a,select):focus-visible{outline:2px solid var(--orange)!important;outline-offset:2px!important}
+
+/* The typeface's tabular figures use a slashed zero, which reads as crossed out in prices. */
+*,*::before,*::after{font-variant-numeric:normal!important}
+.onboarding-card label.onboarding-consent{display:block!important;line-height:1.6}
+.onboarding-card label.onboarding-consent input{display:inline-block!important;margin:0 8px 0 0!important;vertical-align:-4px}
+.crm-mode #main .crm-table-card table{min-width:1290px}
+.crm-mode #main .crm-table-card .crm-col-value{width:140px!important}.crm-mode #main .crm-table-card .crm-col-created{width:125px!important}
+.crm-mode #main .crm-table-card .crm-money{white-space:nowrap}
+.crm-mode #main .crm-table-card :is(select,.lv-select-trigger,.date-trigger,button[class*=date]){font-size:14px!important}
+.crm-mode #main :is(.day-row,.stats,.card) strong{color:var(--ink)}
+@media(min-width:1101px){.crm-mode #root:has(.admin-shell) .lv-site-header>.lv-header-wrap{width:calc(100% - 44px)!important;max-width:none!important}}
+.crm-mode #main .crm-table-card .lv-select-trigger{background:#fff!important;color:var(--ink)!important}
+@media(max-width:760px){#app .seg{gap:0 20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}#app .seg :is(a,button){font-size:16px;white-space:nowrap}#app .dashboard-hero-actions .btn{flex:1 1 100%}}
+.pay-confirm h1{font-size:20px!important;font-stretch:100%!important;letter-spacing:-.01em!important;margin:0!important}

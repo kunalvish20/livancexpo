@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const checkout=read('server/checkout.js');
+const guest=read('server/guest-checkout.js');
+const bridge=read('client/src/live-bridge.js');
+const sql=read('sql/LIVANCE_COMPLETE.sql');
+assert.match(checkout,/import \{readCatalogue\} from '\.\/catalogue-cache\.js'/);
+assert.match(checkout,/return await readCatalogue\(admin\)/);
+assert.ok(checkout.includes("router.post('/orders',(_req,res)=>res.status(409)"));
+assert.doesNotMatch(checkout,/\.update\(\{status:'expired',updated_at:new Date\(\)\.toISOString\(\)\}\)\.eq\('status','created'\)/);
+assert.match(guest,/\.eq\('room_id',room\)\.eq\('booking_date',date\)/);
+assert.match(sql,/lv_checkout_room_expiry_idx/);
+assert.match(bridge,/const pendingPublicReads=new Map\(\)/);
+assert.match(bridge,/method==='GET'&&!options\.authenticated/);
+assert.match(bridge,/if\(!dedupe\)return requestOnce\(path,options\)/);
+console.log('PASS: authenticated catalogue coalescing, targeted room expiry, guest path and anonymous GET-only dedup. Static code assertions, not production timing proof.');
