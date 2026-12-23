@@ -12,7 +12,7 @@ for(const key of ['customer_name','company_name','service_centre','booking_refer
 const row={guest_name:'Test Buyer',guest_email:'test@example.org',kind:'virtual_office',id:'fixture',amount_paise:100,selection:{business:'Test Ltd',centre:'gurugram',params:{months:12,plan:'gst'}}};
 const output=await fillAgreement(await pdf.save(),row);
 assert.equal((await PDFDocument.load(output)).getForm().getFields().length,0);
-const file=buildGuestPdf(row,{document_type:'payment_receipt',document_no:1});
+const file=await buildGuestPdf(row,{document_type:'payment_receipt',document_no:1});
 assert.equal(file.content.slice(0,5).toString(),'%PDF-');
 Object.assign(process.env,{SMTP_HOST:'test.invalid',SMTP_PORT:'587',SMTP_USER:'test',SMTP_PASSWORD:'test',EMAIL_FROM:'test@example.org'});
 const transport=nodemailer.createTransport({streamTransport:true,buffer:true});

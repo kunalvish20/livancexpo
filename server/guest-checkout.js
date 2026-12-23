@@ -275,7 +275,7 @@ export async function ensureGuestDocument(row,{force=false}={}){
  const recovery=token();
  const saved=await db.from('livance_checkout_orders').update({guest_recovery_hash:hash(recovery)}).eq('id',row.id);
  if(saved.error)throw fail(503,'Unable to prepare secure booking recovery.');
- const file=buildGuestPdf(row,reserved.data);
+ const file=await buildGuestPdf(row,reserved.data);
  const base=(process.env.PUBLIC_SITE_URL||(process.env.NODE_ENV==='production'?'https://livance.co.in':'http://localhost:5173')).replace(/\/$/,'');
  if(!/^https:\/\//.test(base)&&process.env.NODE_ENV==='production')throw fail(503,'PUBLIC_SITE_URL must be HTTPS in production.');
  const link=`${base}/onboarding?order=${row.id}#livance_onboarding=${row.id}.${recovery}`;
@@ -328,7 +328,7 @@ router.get('/my/:id/document',wrap(async(req,res)=>{
  if(!row.guest_claim_hash||row.user_id!==user.id||!paidStatus(row))throw fail(404,'Your payment document was not found.');
  const {data:doc,error}=await db.from('livance_guest_documents').select('*').eq('order_id',row.id).maybeSingle();
  if(error||!doc)throw fail(404,'Your payment document is not yet available.');
- const pdf=buildGuestPdf(row,doc);
+ const pdf=await buildGuestPdf(row,doc);
  res.set({'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="${pdf.filename}"`,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});
  res.send(pdf.content);
 }));

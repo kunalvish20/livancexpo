@@ -1340,6 +1340,7 @@ module.exports = { esc, markdown, inline, plain, slugify, readMinutes };
           var submit=f.querySelector('button[type=submit]');if(submit.disabled)return;var label=submit.textContent;submit.disabled=true;submit.textContent=mode==='login'?'Signing in...':'Creating account...';f.setAttribute('aria-busy','true');err.hidden=true;
           var promise = mode === 'login' ? BRIDGE.signIn(email,f.password.value) : BRIDGE.signUp({name:f.name.value.trim(),email:email,phone:f.phone.value,password:f.password.value,next:next});
           promise.then(function(result){
+            if(result && result.existing){err.hidden=false;err.textContent='This email already has a Livance account, so no confirmation email was sent. Log in with your existing password, or use Forgot password on the Log in tab.';return;}
             if(result && result.needsVerification){err.hidden=false;err.className='alert info';err.textContent='Confirm your email, then return to this tab and sign in with your booking email.';return;}
             refreshLive(result?.role==='admin' && next==='/dashboard'?'/admin':next);
           }).catch(function(e){err.hidden=false;err.textContent=e.message||'Authentication failed';})

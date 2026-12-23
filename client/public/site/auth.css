@@ -123,3 +123,5 @@
 .auth-panel .lv-password-wrap button.lv-password-toggle{position:absolute!important;right:4px!important;top:50%!important;transform:translateY(-50%)!important;width:44px;height:44px;min-height:44px;padding:0!important;z-index:2;border:0!important;background:transparent!important;color:#0e1b36!important;opacity:1!important;box-shadow:none!important;display:grid!important;place-items:center;cursor:pointer}
 .auth-panel .lv-password-wrap button.lv-password-toggle:hover,.auth-panel .lv-password-wrap button.lv-password-toggle:focus-visible{background:#f2f5f9!important}
 .auth-panel .lv-password-wrap button.lv-password-toggle:focus-visible{outline:2px solid #0e1b36;outline-offset:2px}
+/* Edge adds its own eye to password fields; ours is already there. */
+input[type=password]::-ms-reveal{display:none}

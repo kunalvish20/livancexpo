@@ -20,7 +20,7 @@ assert.ok(api.includes('verifyCheckoutSignature')&&api.includes("'payment.captur
 assert.ok(guest.includes('livance_claim_guest_checkout')&&guest.includes('ensureGuestDocument')&&guest.includes('CRON_SECRET')&&guest.includes('livance_pending_guest_document_ids')&&guest.includes('RAZORPAY_WEBHOOK_SECRET'),'Guard account claims and durable scheduled invoice processing');
 assert.ok(sql.includes('livance_guest_documents')&&sql.includes('livance_claim_guest_checkout')&&sql.includes('email_confirmed_at'),'DB-persisted invoice and verified account linking');
 assert.ok(bridge.includes('guestClaim')&&bridge.includes('guestPdf')&&bridge.includes('claimPendingAfterAuth'),'Existing auth and customer PDF');
-assert.ok(doc.includes('PDF-1.4')&&doc.includes('PAYMENT RECEIPT'),'PDF generator');
+assert.ok(doc.includes('d.pdf.save()')&&doc.includes('PAYMENT RECEIPT'),'PDF generator');
 assert.ok(mail.includes('smtpSend')&&mail.includes('attachments')&&!mail.includes('resend.com'),'SMTP-only email');
 assert.equal(legalContentReady(settings,new URL('content/legal/',root)),true,'Release policy pages must be complete');
 console.log('PASS: Guest checkout integration source, guest form, secure capture, CRM/SQL, scheduled SMTP PDF, account claim and download.');

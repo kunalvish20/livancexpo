@@ -10,3 +10,5 @@
 .crm-mode .crm-password-field .crm-password-wrap button.crm-password-toggle:hover,.crm-mode .crm-password-field .crm-password-wrap button.crm-password-toggle:focus-visible{background:#f2f5f9;color:#0e1b36;filter:none}
 .crm-mode .crm-password-field .crm-password-wrap button.crm-password-toggle:focus-visible{outline:2px solid #0e1b36;outline-offset:1px}
 @media(max-width:600px){.crm-mode .crm-password-field .crm-password-wrap input{font-size:16px}}
+/* Edge adds its own eye to password fields; ours is already there. */
+input[type=password]::-ms-reveal{display:none}

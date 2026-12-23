@@ -74,7 +74,7 @@ export async function clientDocument(db,attempt,type,admin,provider){
  if(type==='receipt'){
   if(!receipt)throw fail(404,'The receipt has not been created yet.');
   await logAccess(db,attempt,admin,type);
-  return done(buildGuestPdf(order,receipt).content);
+  return done((await buildGuestPdf(order,receipt)).content);
  }
  if(type==='agreement'){
   const hash=/^private:([a-f0-9]{64})$/.exec(agreement?.review_url||'')?.[1];
