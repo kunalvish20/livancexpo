@@ -1,0 +1,37 @@
+.team{display:grid;gap:18px;min-width:0}
+.team .titlebar{gap:14px;flex-wrap:wrap}.team .titlebar>p{margin:0;max-width:60ch}
+.team ul{list-style:none;margin:0;padding:0}
+.team-list h2,.team-log h2{margin:0 0 6px}
+.team-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 430px;gap:10px 22px;align-items:center;padding:16px 0;border-top:1px solid #d9dfe8}
+.team-who b,.team-who small,.team-can small{display:block}.team-who b{color:#0e1b36;font-size:16px}
+.team small{font-size:14px;line-height:1.45;color:#5b677e;overflow-wrap:anywhere}
+.team-role,.team-status{display:inline-flex;align-items:center;gap:5px;margin:0 6px 4px 0;padding:3px 9px;border-radius:4px;background:#f2f5f9;color:#0e1b36;font-size:13px;font-weight:600}
+.team-role.owner{background:#0e1b36;color:#fff}
+.team-status.on{background:#e8f6ee;color:#11633a}.team-status.waiting{background:#fdf1ea;color:#a23706}.team-status.paused{background:#eceff4;color:#47536b}
+.team-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.team-actions button{min-height:40px;padding:0 13px;font-size:14px}
+.crm-mode .team .team-remove{color:#b3261e}
+.team-form form{display:grid;gap:22px}
+.team-form fieldset{margin:0;padding:0;border:0;min-width:0}.team-form legend{padding:0;margin-bottom:10px;color:#0e1b36;font-size:16px;font-weight:650}
+.team-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team-roles legend{grid-column:1/-1}
+.crm-mode .team-roles label{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;border:1px solid #b9c3d2;border-radius:8px;cursor:pointer;font-weight:450;color:#47536b}
+.crm-mode .team-roles label.on{border-color:#c5480d;box-shadow:inset 0 0 0 1px #c5480d}
+.team-roles b{display:block;color:#0e1b36}
+.team-form input[type=radio]{flex:none;width:18px;height:18px;min-height:0;margin:3px 0 0;padding:0;accent-color:#c5480d}
+.team-presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.team-presets button{min-height:40px;padding:0 13px;font-size:14px}
+.crm-mode .team-presets button[aria-pressed=true]{background:#0e1b36;border-color:#0e1b36;color:#fff}
+.team-access li{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;padding:13px 0;border-top:1px solid #d9dfe8}
+.team-access li b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;color:#0e1b36}.team-access em{padding:2px 7px;border-radius:4px;background:#fdf1ea;color:#a23706;font-size:12px;font-style:normal;font-weight:600}
+.team-access li small{display:block;margin-top:2px}
+.team-levels{display:grid;grid-template-columns:repeat(3,auto);flex:none;padding:3px;border-radius:8px;background:#eceff4}
+.crm-mode .team-levels label{position:relative;display:grid;place-items:center;min-height:38px;padding:0 14px;border-radius:6px;color:#47536b;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.crm-mode .team-levels label.on{background:#fff;color:#0e1b36;box-shadow:0 1px 3px rgba(14,27,54,.2)}
+.crm-mode .team-levels input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.team-levels label:focus-within{outline:2px solid #c5480d;outline-offset:1px}
+.team-log li{display:flex;justify-content:space-between;gap:4px 18px;padding:10px 0;border-top:1px solid #d9dfe8;font-size:15px;overflow-wrap:anywhere}.team-log small{flex:none}
+@media(max-width:1000px){.team-list li{grid-template-columns:minmax(0,1fr)}.team-actions{justify-content:flex-start}}
+@media(max-width:640px){
+ .team-roles{grid-template-columns:minmax(0,1fr)}
+ .team-access li{display:grid;gap:10px}.team-levels{grid-template-columns:repeat(3,1fr)}.crm-mode .team-levels label{min-height:44px;padding:0 6px}
+ .team-actions button,.team-presets button{min-height:44px}.team-log li{display:grid}
+}

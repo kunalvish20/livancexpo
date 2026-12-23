@@ -1,4 +1,5 @@
 import {trial} from './env.js';
+import {asTeam} from './identity.js';
 import {checkoutScope} from './trial.js';
 import {indiaDate} from './date-utils.js';
 import {dbFailure} from './db-errors.js';
@@ -234,9 +235,8 @@ async function reconcile(row,admin,paymentId,fetched){
 
 // Admin-only retry for captured-payment reconciliation when webhook is unavailable.
 router.post('/admin/reconcile',route(async(req,res)=>{
- const user=await userId(req),admin=db();
- const {data:profile,error:roleError}=await admin.from('profiles').select('role').eq('id',user.id).maybeSingle();
- if(roleError||profile?.role!=='admin'||!['kunalvishwakarmaa20@gmail.com','shwetaansh@livance.co.in','labs@seoinformatica.com'].includes(String(user.email||'').toLowerCase()))throw error(403,'Administrator access required.');
+ await asTeam(req,'payments','edit');
+ const admin=db();
  const {data:rows,error:lookup}=await admin.from('livance_checkout_orders').select('*').eq('mode','live').in('status',['created','authorized','paid','expired','failed','refund_pending']).is('booking_request_id',null).order('created_at',{ascending:false}).limit(20);
  if(lookup)throw error(503,'Unable to load payment attempts.');
  const results=await Promise.allSettled(rows.map(row=>row.status==='refund_pending'?submitRefund(row,admin):reconcile(row,admin)));

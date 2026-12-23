@@ -4,7 +4,7 @@ import {normalizeProvider} from './digio-status.js';
 import {Router} from 'express';
 import {createHash,randomBytes,randomUUID,timingSafeEqual} from 'node:crypto';
 import {checkoutDatabase,checkoutMode} from './checkout.js';
-import {asAdmin} from './identity.js';
+import {asTeam} from './identity.js';
 import {saveKycRecord,kycHints,openKycRecord,kycStorageReady} from './kyc-records.js';
 import {clientStages} from './client-stages.js';
 import {clientFile,clientDocument,logAccess} from './client-documents.js';
@@ -107,7 +107,7 @@ async function reconcile(db,row){
 
 router.post('/admin/:id/approve',route(async(req,res)=>{
  if(process.env.VO_ADMIN_APPROVAL!=='true'||!idRE.test(req.params.id))throw fail(400,'Review unavailable.');
- const {user}=await asAdmin(req),db=checkoutDatabase();
+ const {user}=await asTeam(req,'kyc','edit'),db=checkoutDatabase();
  const {data,error}=await db.from('livance_digio_kyc').update({admin_approved_at:new Date().toISOString(),admin_approved_by:user.id})
   .eq('id',req.params.id).eq('status','verified').in('selection->>kind',['virtual_office','dedicated_desk']).is('admin_approved_at',null).select('id').maybeSingle();
  if(error||!data)throw fail(409,'Approval unavailable. Refresh records.');
@@ -116,7 +116,7 @@ router.post('/admin/:id/approve',route(async(req,res)=>{
 // One row per paid customer: contact, service, payment, KYC, agreement and current stage.
 const PAGE=100;
 router.get('/admin',route(async(req,res)=>{
- await asAdmin(req);
+ await asTeam(req,'kyc');
  const db=checkoutDatabase(),page=Math.max(1,Math.min(500,Number.parseInt(req.query.page,10)||1)),manual=process.env.VO_ADMIN_APPROVAL==='true';
  const {data:orders,error}=await db.from('livance_checkout_orders')
   .select('id,attempt_id,guest_name,guest_email,guest_phone,member_email,billing,selection,kind,amount_paise,status,paid_at,razorpay_payment_id,guest_claimed_at')
@@ -144,8 +144,8 @@ router.get('/admin',route(async(req,res)=>{
  })});
 }));
 const policyForServiceSafe=kind=>{try{return policyForService(kind)}catch{return null}};
-async function adminKyc(req){
- const actor=await asAdmin(req);
+async function adminKyc(req,level='edit'){
+ const actor=await asTeam(req,'kyc',level);
  if(!idRE.test(req.params.id))throw fail(400,'Invalid customer reference.');
  return {actor,db:checkoutDatabase()};
 }
@@ -170,7 +170,7 @@ router.post('/admin/:id/details',route(async(req,res)=>{
 }));
 // Documents and timeline of one customer.
 router.get('/admin/:id/file',route(async(req,res)=>{
- const {db}=await adminKyc(req);
+ const {db}=await adminKyc(req,'view');
  res.set('Cache-Control','private, no-store').json(await clientFile(db,req.params.id));
 }));
 // Digio "Download Media": GET /client/kyc/v2/media/{execution_request_id}?doc_type=AADHAAR|PAN

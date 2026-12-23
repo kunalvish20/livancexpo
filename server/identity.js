@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {createClient} from '@supabase/supabase-js';
 import {missing,setupMessage} from './env.js';
 import {dbFailure} from './db-errors.js';
+import {can,cleanPermissions} from '../shared/team-access.js';
 const url=process.env.SUPABASE_URL||process.env.VITE_SUPABASE_URL;
 const key=process.env.SUPABASE_ANON_KEY||process.env.VITE_SUPABASE_ANON_KEY;
 const fail=(status,message)=>Object.assign(new Error(message),{status});
@@ -23,7 +24,7 @@ async function load(access){
  const [auth,profile,admin]=await Promise.all([
   checking,
   subject?client.from('profiles').select('id,role,full_name').eq('id',subject).maybeSingle():{},
-  subject?client.rpc('is_admin'):{}
+  subject?client.rpc('lv_my_access'):{}
  ]);
  const user=auth.data?.user,error=auth.error;
  if(error){
@@ -32,12 +33,22 @@ async function load(access){
  }
  if(!user||user.id!==subject)throw fail(401,'Your session has expired. Sign in again.');
  if(profile.error)throw dbFailure('Could not load member profile',profile.error);
- let role=profile.data?.role||'member';
- if(role==='admin'){
+ let role='member',owner=false,permissions={};
+ if(admin.error?.code==='PGRST202'){
+  // The team part of LIVANCE_COMPLETE.sql has not been run yet: only the original administrators.
+  if(profile.data?.role==='admin'){
+   const check=await client.rpc('is_admin');
+   if(check.error)throw dbFailure('Could not check administrator access',check.error);
+   if(check.data===true){role='admin';owner=true}
+  }
+ }else{
   if(admin.error)throw dbFailure('Could not check administrator access',admin.error);
-  if(admin.data!==true)role='member';
+  const access=admin.data;
+  if(access?.role==='owner'){role='admin';owner=true}
+  else if(access?.role==='admin')role='admin';
+  else if(access?.role==='staff'){role='staff';permissions=cleanPermissions(access.permissions)}
  }
- return {user,client,role,name:profile.data?.full_name||user.user_metadata?.full_name||''};
+ return {user,client,role,owner,permissions,name:profile.data?.full_name||user.user_metadata?.full_name||''};
 }
 export async function identity(req,{fresh=false}={}){
  const access=bearer(req);
@@ -50,5 +61,16 @@ export async function identity(req,{fresh=false}={}){
  recent.set(id,entry);
  entry.promise.catch(()=>{if(recent.get(id)===entry)recent.delete(id)});
  return entry.promise;
+}
+/** After someone's access changes, forget earlier answers on this server at once. */
+export const forgetIdentities=()=>recent.clear();
+let serviceClient;
+export const service=()=>serviceClient??=createClient(url,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+/** Admin, or staff who were given one of these sections at this level. Staff have no direct
+    database rights for these tables, so after this check their request uses the server's own. */
+export async function asTeam(req,sections,level='view'){
+ const actor=await identity(req);
+ if(![sections].flat().some(section=>can(actor,section,level)))throw fail(403,actor.role==='staff'?'You do not have access to this. Ask your administrator.':'Administrator access required');
+ return {...actor,db:actor.role==='admin'?actor.client:service()};
 }
 export async function asAdmin(req){const actor=await identity(req);if(actor.role!=='admin')throw fail(403,'Administrator access required');return actor}

@@ -38,8 +38,44 @@ async function security(db,tag){
  await db.exec("set role service_role;insert into public.livance_kyc_access_log(attempt_id,admin_id,action) values(gen_random_uuid(),gen_random_uuid(),'pan');insert into public.lv_trial_kyc_access_log(attempt_id,admin_id) values(gen_random_uuid(),gen_random_uuid());select * from public.livance_kyc_records,public.livance_digio_kyc limit 1;reset role");
  let del='';try{await db.exec('set role service_role;delete from public.livance_kyc_access_log')}catch(e){del=e.message}await db.exec('reset role');assert(/denied/.test(del),tag+' access log cannot be erased by the app');
 }
+// Staff see and change only the sections switched on for them; nobody can promote themselves.
+async function team(db,tag){
+ await db.exec("create or replace function auth.uid() returns uuid language sql as $$select nullif(current_setting('test.uid',true),'')::uuid$$");
+ const person=async(email,confirmed=true)=>{const id=crypto.randomUUID();await db.query('insert into auth.users(id,email,email_confirmed_at) values($1,$2,$3)',[id,email,confirmed?new Date():null]);return id};
+ const owner=await person('labs@seoinformatica.com'),admin=await person('admin@example.org'),staff=await person('staff@example.org'),customer=await person('customer@example.org'),waiting=await person('waiting@example.org',false);await db.query("insert into public.profiles(id,role) values($1,'admin') on conflict(id) do update set role='admin'",[owner]);
+ const add=(id,email,role,permissions)=>db.query('insert into public.livance_team(user_id,email,role,permissions) values($1,$2,$3,$4)',[id,email,role,JSON.stringify(permissions)]);
+ await add(admin,'admin@example.org','admin',{});await add(staff,'staff@example.org','staff',{leads:'view',accounts:'edit',tickets:'edit'});await add(waiting,'waiting@example.org','admin',{});
+ const as=async(id,f)=>{await db.exec(`set test.uid='${id}';set role authenticated`);try{return await f()}finally{await db.exec("reset role;set test.uid=''")}};
+ const refused=async f=>{try{const r=await f();return !r.affectedRows}catch(e){return /row-level security|permission denied/.test(e.message)}};
+ const role=id=>as(id,async()=>(await db.query('select public.lv_my_access() a,public.is_admin() b')).rows[0]);
+ assert((await role(owner)).a.role==='owner'&&(await role(owner)).b,tag+' the fixed emails stay owners');
+ assert((await role(admin)).b&&!(await role(staff)).b&&!(await role(customer)).b,tag+' only administrators are administrators');
+ assert((await role(waiting)).a.role==='member',tag+' an unconfirmed email gets no access');
+ const lead=crypto.randomUUID();await db.query("insert into public.livance_enquiries(id,name,phone) values($1,'Lead','9999999999')",[lead]);
+ await db.query("insert into public.livance_manual_invoices(customer_email,customer_name,description,amount_paise,due_date) values('a@example.org','A','x',100,'2030-01-01')");
+ await db.query("insert into public.tickets(user_id,subject,message) values($1,'s','m')",[customer]);
+ const count=t=>db.query('select count(*)::int n from public.'+t).then(r=>r.rows[0].n);
+ await as(staff,async()=>{
+  assert(await count('livance_enquiries')>=1&&await count('livance_manual_invoices')>=1&&await count('tickets')>=1,tag+' staff see their sections');
+  assert(await count('livance_state')===0&&await count('livance_email_logs')===0&&await count('livance_booking_requests')===0&&await count('livance_revenue_targets')===0,tag+' staff see nothing else');
+  assert(await refused(()=>db.query("update public.livance_enquiries set stage='won' where id=$1",[lead])),tag+' view only means no changes');
+  assert(await refused(()=>db.query("insert into public.livance_crm_notes(subject_type,subject_id,body) values('lead',$1,'x')",[lead])),tag+' view only means no notes');
+  assert(!await refused(()=>db.query("update public.tickets set status='closed'")),tag+' full access can change');
+  assert(!await refused(()=>db.query("insert into public.livance_expenses(description,category,amount_paise,expense_date) values('d','c',1,'2030-01-01')")),tag+' full access can add');
+  assert(await refused(()=>db.query("update public.livance_team set role='admin'"))&&await refused(()=>db.query("update public.profiles set role='admin'"))&&await refused(()=>db.query('select * from public.livance_team')),tag+' staff cannot give themselves access');
+ });
+ await as(customer,async()=>assert(await count('livance_enquiries')===0&&await count('livance_manual_invoices')===0,tag+' customers see no admin data'));
+ await as(admin,async()=>assert(!await refused(()=>db.query("update public.livance_enquiries set stage='won' where id=$1",[lead])),tag+' an added administrator works like the owner'));
+ await db.query("update public.livance_team set permissions='{\"leads\":\"edit\"}' where user_id=$1",[staff]);
+ await as(staff,async()=>assert(!await refused(()=>db.query("update public.livance_enquiries set stage='lost' where id=$1",[lead]))&&!await refused(()=>db.query("insert into public.livance_crm_notes(subject_type,subject_id,body) values('lead',$1,'x')",[lead]))&&await refused(()=>db.query("insert into public.livance_crm_notes(subject_type,subject_id,body) values('customer',$1,'x')",[lead]))&&await count('livance_manual_invoices')===0,tag+' a change of access works at once'));
+ await db.query('update public.livance_team set active=false where user_id=$1',[staff]);
+ assert((await role(staff)).a.role==='member',tag+' paused staff have no access');
+ await db.query("update public.livance_team set active=true where user_id=$1",[staff]);await db.query("update auth.users set email='other@example.org' where id=$1",[staff]);
+ assert((await role(staff)).a.role==='member',tag+' access does not follow a changed email');
+ await db.exec("set role anon");const shut=await refused(()=>db.query('select public.lv_my_access()'));await db.exec('reset role');assert(shut,tag+' visitors cannot ask');
+}
 const only=process.argv[2];
-if(only!=='old'){const db=await fresh();console.log(last(await db.exec(sql)));console.log(last(await db.exec(sql)));assert(true,'empty project: installs, and runs again');await security(db,'fresh');await journey(db,'fresh');console.log(last(await db.exec(sql)));assert(true,'runs again with bookings present');await db.close()}
+if(only!=='old'){const db=await fresh();console.log(last(await db.exec(sql)));console.log(last(await db.exec(sql)));assert(true,'empty project: installs, and runs again');await security(db,'fresh');await journey(db,'fresh');await team(db,'fresh');console.log(last(await db.exec(sql)));assert(true,'runs again with bookings present');await db.close()}
 if(only!=='new')for(const [name,setup] of [['v56 full database',fixture],['older database (012)',fixture.split('execute $baseline$')[1].split('$baseline$;')[0].split('-- V12:')[0].replaceAll("'day_pass','dedicated_desk','virtual_office'","'day_pass','virtual_office'")]]){
  const db=await fresh();await db.exec(setup);const id=crypto.randomUUID();
  await db.query("insert into auth.users(id,email,email_confirmed_at) values ($1,'owner@example.org',now())",[id]);
@@ -47,6 +83,6 @@ if(only!=='new')for(const [name,setup] of [['v56 full database',fixture],['older
  const before=JSON.stringify((await db.query('select payload from public.livance_state')).rows);
  await db.exec(sql);await db.exec(sql);
  assert((await db.query("select 1 from public.livance_checkout_orders where id=$1 and amount_paise=47200",[id])).rows.length&&before===JSON.stringify((await db.query('select payload from public.livance_state')).rows),name+': old order and prices unchanged, ran twice');
- await security(db,name);await journey(db,name);await db.close();
+ await security(db,name);await journey(db,name);await team(db,name);await db.close();
 }
 {const db=await fresh();await db.exec('create table public.shop(id int)');let m='';try{await db.exec(sql)}catch(e){m=e.message}await db.exec('rollback');assert(/other tables/.test(m)&&!(await db.query("select to_regclass('public.profiles') r")).rows[0].r,'unrelated project is refused, nothing changed');await db.close()}

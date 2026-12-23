@@ -264,3 +264,4 @@ body:has(.onboarding-shell){background:var(--alt)!important;font-family:var(--f-
  /* leave the small screen to the keyboard while someone is typing */
  body:has(#app .split :is(input:not([type=checkbox],[type=radio],[type=date]),textarea):focus) #app .co-bar{display:none}
 }
+@media(max-width:760px){#app :is(.seg,.stepper,.dp-days,.mr-when>.days){overflow-y:hidden;overscroll-behavior-x:contain}}

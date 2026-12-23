@@ -24,7 +24,7 @@ for(const menu of SITE_MENUS) {
 for(const list of [SITE_FOOTER_WORKSPACES,SITE_FOOTER_LEGAL])for(const x of list)assert.ok(html.includes(x.title),`iframe footer ${x.title}`);
 assert.match(css,/width:min\(calc\(100% - 36px\),1280px\)!important/);
 assert.match(html,/\$\$\('\[data-book\]'\)\.forEach/);
-assert.ok(crm.includes("identity?.role==='admin'?'Admin'"));
+assert.ok(crm.includes("['admin','staff'].includes(identity?.role)?'Admin'"));
 assert.ok(crm.includes('function Shell({children,identity})'));
 assert.match(checkout,/const sandboxEnabled=/);
 assert.ok(existsSync('.env.example'));

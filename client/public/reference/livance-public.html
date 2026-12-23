@@ -763,8 +763,8 @@ module.exports = { esc, markdown, inline, plain, slugify, readMinutes };
       persistedBookingStatuses={}; (db.bookings||[]).forEach(function(b){if(b.external_id)persistedBookingStatuses[b.external_id]=b.status;});
       liveReady=true;
       if(next) go(next);
-      else if(parse().path==='/login' && r.identity) go(r.identity.role==='admin'?'/admin':(parse().q.next||'/dashboard'));
-      else if(window.LIVANCE_START && r.identity?.role==='admin') go('/admin');
+      else if(parse().path==='/login' && r.identity) go(['admin','staff'].includes(r.identity.role)?'/admin':(parse().q.next||'/dashboard'));
+      else if(window.LIVANCE_START && ['admin','staff'].includes(r.identity?.role)) go('/admin');
       else {
         render();
         if(choices.length){
@@ -1346,7 +1346,7 @@ module.exports = { esc, markdown, inline, plain, slugify, readMinutes };
           promise.then(function(result){
             if(result && result.existing){err.hidden=false;err.textContent='This email already has a Livance account, so no confirmation email was sent. Log in with your existing password, or use Forgot password on the Log in tab.';return;}
             if(result && result.needsVerification){err.hidden=false;err.className='alert info';err.textContent='Confirm your email, then return to this tab and sign in with your booking email.';return;}
-            refreshLive(result?.role==='admin' && next==='/dashboard'?'/admin':next);
+            refreshLive(['admin','staff'].includes(result?.role) && next==='/dashboard'?'/admin':next);
           }).catch(function(e){err.hidden=false;err.textContent=e.message||'Authentication failed';})
           .finally(function(){submit.disabled=false;submit.textContent=label;f.removeAttribute('aria-busy');});
           return;
@@ -2182,8 +2182,8 @@ module.exports = { esc, markdown, inline, plain, slugify, readMinutes };
   // Only the account destination/label changes with the signed-in role.
   function header(path) {
     var u = me();
-    var dest = u ? (isStaff(u) ? '#/admin' : '#/dashboard') : '#/login';
-    var destL = u ? (isStaff(u) ? 'Admin' : 'My account') : 'Log in';
+    var team = u && (isStaff(u) || CONNECTED && liveRole === 'staff'), dest = u ? (team ? '#/admin' : '#/dashboard') : '#/login';
+    var destL = u ? (team ? 'Admin' : 'My account') : 'Log in';
     var menus = [
       {label:'Workspaces',href:'#/workspaces',items:[
         ['#/day-pass','Day pass','₹500 a day, walk in and work'],

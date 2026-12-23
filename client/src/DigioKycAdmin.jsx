@@ -36,7 +36,7 @@ function exportCsv(rows){
 }
 function Track({steps}){return <span className="ck-track" aria-hidden="true">{steps.map(s=><i key={s.key} className={s.state}/>)}</span>}
 function Facts({items}){const shown=items.filter(([,v])=>v);return <dl className="ck-facts">{shown.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-function Documents({row,file,act,busy,reload}){
+function Documents({row,file,act,busy,reload,readOnly}){
  const get=(d,save)=>{
   // The tab is opened during the click itself, otherwise browsers block it as a pop-up.
   const tab=save?null:window.open('','_blank');
@@ -51,9 +51,9 @@ function Documents({row,file,act,busy,reload}){
  };
  if(!file)return <p role="status">Loading documents…</p>;
  return <ul className="ck-docs">{file.documents.map(d=><li key={d.type} className={d.ready?'':'waiting'}><FileText size={18} aria-hidden="true"/><div><b>{d.name}</b><span>{d.ready?when(d.at)||'Ready':'Not available yet'}</span></div>
-  {d.ready&&<div className="ck-actions"><button className="secondary" disabled={!!busy} onClick={()=>get(d)} aria-label={'View '+d.name}>{busy==='doc-'+d.type?'Opening…':'View'}</button><button className="secondary" disabled={!!busy} onClick={()=>get(d,true)} aria-label={'Download '+d.name}><Download size={15}/></button></div>}</li>)}</ul>;
+  {d.ready&&!readOnly&&<div className="ck-actions"><button className="secondary" disabled={!!busy} onClick={()=>get(d)} aria-label={'View '+d.name}>{busy==='doc-'+d.type?'Opening…':'View'}</button><button className="secondary" disabled={!!busy} onClick={()=>get(d,true)} aria-label={'Download '+d.name}><Download size={15}/></button></div>}</li>)}</ul>;
 }
-function Client({row,onClose,onChange}){
+function Client({row,onClose,onChange,readOnly}){
  const box=useRef(null),[details,D]=useState(null),[file,F]=useState(null),[busy,B]=useState(''),[error,E]=useState(''),[note,N]=useState(''),[link,L]=useState('');
  const reload=()=>api('/'+row.id+'/file').then(F).catch(e=>E(e.message));
  useEffect(()=>{box.current.showModal();reload();return()=>D(null)},[]);
@@ -79,15 +79,15 @@ function Client({row,onClose,onChange}){
      {needsKyc&&<><td data-label="PAN">{details?.pan?.number||mask('XXXXXX',row.saved?.pan_last4)}</td><td data-label="Aadhaar">{mask('XXXX XXXX ',row.saved?.aadhaar_last4)}</td><td data-label="KYC"><span className={'ck-pill '+row.kyc}>{KYC[row.kyc]||row.kyc}</span></td></>}</tr></tbody></table></div>
      {details&&<Facts items={[['Name on Aadhaar',a&&details.name],['Father’s name',details.father_name],['Date of birth',details.dob],['Gender',{M:'Male',F:'Female',T:'Transgender'}[details.gender]||details.gender],['Name on PAN',details.pan?.name],['Current address',a?.current_address.full],['Permanent address',a?.permanent_address.full!==a?.current_address.full&&a?.permanent_address.full],['District, state',a&&[a.current_address.district,a.current_address.state,a.current_address.pincode].filter(Boolean).join(', ')],['Verified on',when(row.verified_at)]]}/>}
      {!needsKyc&&<p className="ck-note">This service needs only the form and payment. No KYC is taken.</p>}
-     {row.kyc==='verified'&&<><div className="ck-actions">{row.saved&&!details&&<button disabled={!!busy} onClick={open}>{busy==='open'?'Opening…':'Show full details'}</button>}
+     {row.kyc==='verified'&&!readOnly&&<><div className="ck-actions">{row.saved&&!details&&<button disabled={!!busy} onClick={open}>{busy==='open'?'Opening…':'Show full details'}</button>}
       {details&&<button className="secondary" onClick={()=>D(null)}>Hide details</button>}
       {!row.saved&&<button disabled={!!busy} onClick={sync}>{busy==='sync'?'Getting details…':'Get details from Digio'}</button>}</div>
       <p className="ck-note">{row.saved?'DigiLocker shares only the last 4 digits of Aadhaar. Each opening is recorded with your account and the time.':'This customer was verified, but their details are not saved here yet.'}</p></>}
-     {needsKyc&&row.kyc!=='verified'&&<div className="ck-actions">{row.kyc_id&&row.kyc!=='rejected'&&<button className="secondary" disabled={!!busy} onClick={sync}>{busy==='sync'?'Checking…':'Check with Digio'}</button>}
+     {needsKyc&&row.kyc!=='verified'&&!readOnly&&<div className="ck-actions">{row.kyc_id&&row.kyc!=='rejected'&&<button className="secondary" disabled={!!busy} onClick={sync}>{busy==='sync'?'Checking…':'Check with Digio'}</button>}
       {row.kyc_id&&row.payment_status==='paid'&&<button className="secondary" disabled={!!busy} onClick={reset}>{busy==='reset'?'Restarting…':'Restart KYC'}</button>}</div>}
-     {row.needs_approval&&<div className="ck-actions"><button disabled={!!busy} onClick={approve}>Approve agreement preparation</button></div>}</section>
-    <section><h3>Documents</h3><Documents {...{row,file,act,busy,reload}}/></section>
-    {!row.claimed&&row.payment_status==='paid'&&<section><h3>Customer’s private link</h3><p>Opens this customer’s next step, without a new payment.</p>
+     {row.needs_approval&&!readOnly&&<div className="ck-actions"><button disabled={!!busy} onClick={approve}>Approve agreement preparation</button></div>}</section>
+    <section><h3>Documents</h3><Documents {...{row,file,act,busy,reload,readOnly}}/></section>
+    {!row.claimed&&row.payment_status==='paid'&&!readOnly&&<section><h3>Customer’s private link</h3><p>Opens this customer’s next step, without a new payment.</p>
      <div className="ck-actions"><button className="secondary" disabled={!!busy} onClick={makeLink}>{busy==='link'?'Creating…':link?'Copy again':'Create and copy link'}</button></div>
      {link&&<input className="ck-link" readOnly value={link} aria-label="Private link" onFocus={e=>e.target.select()}/>}</section>}
    </div><div>
@@ -97,7 +97,7 @@ function Client({row,onClose,onChange}){
    </div></div>
   </div></dialog>;
 }
-export default function DigioKycAdmin(){
+export default function DigioKycAdmin({readOnly=false}){
  const [data,R]=useState(last),[busy,B]=useState(false),[error,E]=useState(''),[tab,T]=useState('all'),[q,Q]=useState(''),[openId,O]=useState(null),[page,P]=useState(1);
  const turn=useRef(0),checked=useRef(new Set());
  async function load(){
@@ -108,6 +108,7 @@ export default function DigioKycAdmin(){
  useEffect(()=>{
   let alive=true;
   load().then(async first=>{
+   if(readOnly)return;
    // A customer may finish KYC and close the tab. Ask Digio about the newest few waiting
    // ones, so their status and details arrive without anyone pressing a button.
    const waiting=(first?.rows||[]).filter(x=>x.kyc_id&&['pending','review'].includes(x.kyc)&&!checked.current.has(x.id)&&Date.now()-Date.parse(x.consent_at)<7*86400000).slice(0,5);
@@ -138,6 +139,6 @@ export default function DigioKycAdmin(){
    {!shown.length&&<tr className="ck-empty"><td colSpan={5}>{busy&&!data?'Loading clients…':q?'No client matches this search.':'No clients in this stage.'}</td></tr>}
   </tbody></table></div>
   {(page>1||data?.more)&&<div className="ck-actions"><button className="secondary" disabled={page===1||busy} onClick={()=>P(p=>p-1)}>Newer</button><button className="secondary" disabled={!data?.more||busy} onClick={()=>P(p=>p+1)}>Older</button></div>}
-  {current&&<Client key={current.id} row={current} onClose={()=>O(null)} onChange={load}/>}
+  {current&&<Client readOnly={readOnly} key={current.id} row={current} onClose={()=>O(null)} onChange={load}/>}
  </section>;
 }

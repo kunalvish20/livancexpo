@@ -7,6 +7,7 @@ const response=(res,status,body)=>{res.writeHead(status,{'Content-Type':'applica
 const fixture=createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname;
  if(path==='/auth/v1/user')return invalidSession?response(res,401,{code:'bad_jwt',message:'bad token'}):response(res,200,{id:uid,email:'member@example.invalid',aud:'authenticated',user_metadata:{full_name:'Member'},app_metadata:{},created_at:'2026-01-01T00:00:00Z'});
+ if(path==='/rest/v1/rpc/lv_my_access')return response(res,200,{role:'member'});
  if(path==='/rest/v1/profiles')return rejectProfile?response(res,403,{code:'42501',message:'permission denied for table profiles'}):response(res,200,[{id:uid,role:'member',full_name:'Member'}]);
  if(path==='/rest/v1/livance_public_state')return response(res,200,[{version:1,payload:{centres:[{key:'gurugram'}],rooms:[]}}]);
  if(path==='/rest/v1/livance_booking_requests')return rejectBookings?response(res,403,{code:'42501',message:'permission denied'}):response(res,200,[]);

@@ -40,10 +40,10 @@ body.editorial-site{margin:0;background:#fff;color:var(--lx-text);font:450 17px/
 .slat-info span{display:block;margin-top:6px;font-size:17px;color:#e8edf6}
 /* Booking finder */
 .finder{position:relative;z-index:2;width:calc(100% - 72px);margin:-34px auto 0;background:#fff;border:1px solid var(--lx-line);border-radius:var(--lx-r-panel);box-shadow:0 30px 60px -30px rgba(14,27,54,.35)}
-.finder-tabs{display:flex;padding:0 24px;border-bottom:1px solid var(--lx-line);overflow-x:auto;scrollbar-width:none}
+.finder-tabs{display:flex;padding:0 24px;border-bottom:1px solid var(--lx-line);overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .finder-tabs button{position:relative;padding:18px 0;margin-right:36px;border:0;background:none;color:var(--lx-soft);font:600 16px/1.3 var(--lx-font);white-space:nowrap;cursor:pointer;transition:color .15s}
-.finder-tabs button:hover{color:var(--lx-ink)}
-.finder-tabs button::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--lx-orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--lx-ease)}
+@media(hover:hover){.finder-tabs button:hover{color:var(--lx-ink)}}
+.finder-tabs button::after{content:'';position:absolute;inset:auto 0 0;height:3px;background:var(--lx-orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--lx-ease)}
 .finder-tabs button[aria-selected=true]{color:var(--lx-ink)}
 .finder-tabs button[aria-selected=true]::after{transform:none}
 .finder form{display:grid;grid-template-columns:1fr 1fr auto;gap:14px 16px;align-items:end;padding:20px 24px 18px}
@@ -203,7 +203,7 @@ body.editorial-site{margin:0;background:#fff;color:var(--lx-text);font:450 17px/
 .vo-centre-gallery{padding-bottom:clamp(56px,6vw,88px)}
 .vo-gallery-tabs,.lv-dp-picker{display:inline-flex;gap:0;border-bottom:1px solid var(--lx-line);margin-bottom:18px}
 .vo-gallery-tabs button,.lv-dp-picker button{position:relative;padding:14px 0;margin-right:32px;border:0;background:none;color:var(--lx-soft);font:600 18px/1.3 var(--lx-font);cursor:pointer}
-.vo-gallery-tabs button::after,.lv-dp-picker button::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--lx-orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--lx-ease)}
+.vo-gallery-tabs button::after,.lv-dp-picker button::after{content:'';position:absolute;inset:auto 0 0;height:3px;background:var(--lx-orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--lx-ease)}
 .vo-gallery-tabs button:last-child,.lv-dp-picker button:last-child{margin-right:0}
 .vo-gallery-tabs button[aria-selected=true],.lv-dp-picker button.is-selected{color:var(--lx-ink)}
 .vo-gallery-tabs button[aria-selected=true]::after,.lv-dp-picker button.is-selected::after{transform:none}
@@ -435,3 +435,47 @@ body.editorial-site{margin:0;background:#fff;color:var(--lx-text);font:450 17px/
 }
 @keyframes service-in{from{opacity:0;transform:translateY(18px)}}
 @media(prefers-reduced-motion:reduce){.rates.is-opened .prod{animation:none!important}}
+/* Phones: rows that slide sideways never move up or down under a finger */
+.finder-tabs::-webkit-scrollbar{display:none}
+@media(max-width:700px){
+ .finder-tabs{scroll-padding-inline:18px;-webkit-overflow-scrolling:touch}
+ .finder-tabs button{flex:none;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
+ .chips,.lv-dp-days,.explore-gallery-grid,.vo-gallery-tabs,.lv-dp-picker{overflow-y:hidden;overscroll-behavior-x:contain}
+}
+/* ---------- Phones: heading, price, button and photo on the first screen ---------- */
+@media(max-width:700px){
+ .editorial-site main .site-hero{padding:14px 0 52px!important}
+ .editorial-site main .site-hero .crumbs{margin:0 0 12px!important;font-size:14px}
+ .editorial-site main .site-hero .hero-grid{display:flex!important;flex-direction:column;gap:0!important}
+ .editorial-site main .site-hero .copy{display:contents}
+ .editorial-site main .site-hero .eyebrow{display:none!important}
+ .editorial-site main .site-hero h1{order:1;max-width:none;margin:0 0 10px!important;font-size:clamp(28px,8.2vw,34px)!important;line-height:1.08!important}
+ .editorial-site main .site-hero .copy>p{margin:0;max-width:none;font-size:16px!important;line-height:1.5!important}
+ .editorial-site main .site-hero .hero-price{order:2;font-size:17px!important}
+ .editorial-site main .site-hero .hero-lead{order:2}
+ .editorial-site main .site-hero .copy:has(.hero-price) .hero-lead{order:6;margin-top:18px!important}
+ .editorial-site main .site-hero :is(.live-book-action,.hero-book,.hero-act){order:3;display:flex!important;flex-wrap:nowrap;gap:10px!important;width:100%;margin:14px 0 0!important}
+ .editorial-site main .site-hero :is(.live-book-action,.hero-book,.hero-act) .btn{flex:1 1 auto;justify-content:center;min-height:50px;margin:0;padding-inline:14px;white-space:nowrap}
+ .editorial-site main .site-hero .site-photo{order:5;width:100%;margin:16px 0 0;height:auto;min-height:0!important;max-height:none;aspect-ratio:16/9}
+ .editorial-site main .site-hero .site-photo img{height:100%;aspect-ratio:auto}
+ .editorial-site main .site-hero .hero-more{order:7;margin-top:12px!important}
+ .editorial-site main .site-hero .copy>ul{order:8;margin:18px 0 0}
+ .editorial-site main .site-hero .copy>ul li{padding:10px 0;font-size:16px}
+ /* phone numbers become two full-size call buttons */
+ .editorial-site main .site-hero :is(.hero-calls,.hero-help){order:9;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;width:100%;margin-top:18px!important}
+ .editorial-site main .site-hero .hero-dot{display:none}
+ .editorial-site main .site-hero .hero-help .btn{grid-column:1/-1;justify-content:center;width:100%;min-height:48px}
+ .editorial-site main .site-hero .hero-help .btn+.btn{margin:0}
+ .editorial-site main .site-hero .hero-help:not(:has(.hero-call)) .btn{grid-column:auto;padding-inline:8px}
+ .editorial-site main .site-hero .hero-call{position:relative;display:block;padding:10px 12px;border:1px solid var(--lx-line-2);border-radius:var(--lx-r-control);color:var(--lx-soft);font-size:14px;line-height:1.35}
+ .editorial-site main .site-hero .hero-call a{display:block;font-size:15.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+ .editorial-site main .site-hero .hero-call a::after{content:'';position:absolute;inset:0}
+ .editorial-site main .site-hero .hero-call:active{background:var(--lx-mist)}
+ .editorial-site main .site-hero .hero-act:has(.hero-call){flex-wrap:wrap}
+ .editorial-site main .site-hero .hero-act .hero-call{flex:1 0 100%;display:flex;justify-content:center;gap:8px;padding:12px}
+ .editorial-site main .site-hero .hero-act .hero-call a{display:inline}
+ /* Contact: calling comes first, the enquiry form is right below */
+ .editorial-site main .site-hero .copy:has(.hero-calls) .hero-more{order:3}
+ .editorial-site main .site-hero .hero-calls{order:4;margin-top:14px!important}
+}
+@media(max-width:350px){.editorial-site main .site-hero .hero-call{padding-inline:9px}.editorial-site main .site-hero .hero-call a{font-size:13.5px;letter-spacing:-.02em}}

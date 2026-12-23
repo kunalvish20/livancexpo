@@ -8,6 +8,8 @@ import {createHash,randomBytes,randomUUID,timingSafeEqual} from 'node:crypto';
 import {smtpConfigured,smtpSend} from './smtp-mailer.js';
 import {applyGuestCoupon} from './discounts.js';
 import {buildGuestPdf,sellerConfigured} from './pdf-receipt.js';
+import {asTeam} from './identity.js';
+import {can} from '../shared/team-access.js';
 import {readCatalogue} from './catalogue-cache.js';
 import {issuePreparedOrder,readPreparedOrder} from './prepared-order.js';
 import {demoMode,checkoutReady,checkoutSetupIssue,pricedCheckout,checkoutDatabase,checkoutMode,checkoutKeyId,razorpayCall,reconcileCheckoutOrder,verifyCheckoutSignature,checkoutUser} from './checkout.js';
@@ -335,10 +337,9 @@ router.get('/my/:id/document',wrap(async(req,res)=>{
 
 // Restricted retry from CRM admin; never exposes guest claim or recovery hashes.
 router.post('/admin/:id/resend',wrap(async(req,res)=>{
- const user=await checkoutUser(req),db=checkoutDatabase();
- const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();
- if(error||profile?.role!=='admin')throw fail(403,'Administrator access required.');
+ const actor=await asTeam(req,['payments','virtual_offices'],'edit'),db=checkoutDatabase();
  const row=await getOrder(req.params.id,db,req.body?.claim_token);if(!paidStatus(row)||!row.guest_claim_hash)throw fail(404,'Paid guest order unavailable.');
+ if(row.kind!=='virtual_office'&&!can(actor,'payments','edit'))throw fail(403,'You can only resend virtual office receipts.');
  await ensureGuestDocument(row,{force:true});res.json({ok:true});
 }));
 router.use((err,_req,res,_next)=>{console.error('[guest checkout]',err.status||500,err.code||'');res.status(err.status||500).json({error:err.status?err.message:'Guest checkout is temporarily unavailable.'});});

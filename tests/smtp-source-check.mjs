@@ -6,7 +6,7 @@ assert.match(live,/smtpConfigured,smtpSend/);
 assert.doesNotMatch(live,/api\.resend\.com|RESEND_API_KEY/);
 assert.match(live,/router\.post\('\/admin\/payment-receipt\/:id\/email'/);
 assert.match(live,/paymentDocument\(order\)/);
-assert.match(live,/await asAdmin\(req\)/);
+assert.match(live,/await asTeam\(req,'email','edit'\)/);
 const mail=read('server/smtp-mailer.js');
 assert.match(mail,/requireTLS:port===587/);
 assert.match(mail,/secure:port===465/);

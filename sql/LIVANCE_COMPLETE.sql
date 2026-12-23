@@ -1102,6 +1102,83 @@ create index if not exists livance_checkout_paid_idx on public.livance_checkout_
 alter table public.livance_kyc_access_log add column if not exists action text not null default 'details';
 alter table public.lv_trial_kyc_access_log add column if not exists action text not null default 'details';
 
+-- ---------------------------------------------------------------------------
+-- Team: administrators and staff added from Admin > Team, with access per section.
+-- The three administrator emails above stay the owners. Nobody else is changed.
+create table if not exists public.livance_team(
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ email text not null unique check(email=lower(email)),
+ full_name text not null default '',
+ role text not null check(role in ('admin','staff')),
+ permissions jsonb not null default '{}'::jsonb check(jsonb_typeof(permissions)='object'),
+ active boolean not null default true,
+ created_by uuid references auth.users(id) on delete set null,
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now()
+);
+create table if not exists public.livance_team_log(
+ id bigint generated always as identity primary key,
+ actor_id uuid not null,
+ actor_email text,
+ action text not null,
+ target_email text not null,
+ detail jsonb not null default '{}'::jsonb,
+ created_at timestamptz not null default now()
+);
+alter table public.livance_team enable row level security;
+alter table public.livance_team_log enable row level security;
+-- Server only. Nobody can give themselves access from a browser.
+revoke all on public.livance_team,public.livance_team_log from public,anon,authenticated,service_role;
+grant select,insert,update,delete on public.livance_team to service_role;
+grant select,insert on public.livance_team_log to service_role;
+
+create or replace function public.lv_is_owner() returns boolean language sql stable security definer set search_path='' as $$
+ select exists(select 1 from public.profiles p join auth.users u on u.id=p.id where p.id=auth.uid() and p.role='admin'
+  and lower(u.email) in ('kunalvishwakarmaa20@gmail.com','shwetaansh@livance.co.in','labs@seoinformatica.com'))$$;
+-- Access counts only while it is switched on and the login still uses the confirmed email it was given to.
+create or replace function public.lv_my_access() returns jsonb language sql stable security definer set search_path='' as $$
+ select case when public.lv_is_owner() then '{"role":"owner"}'::jsonb else coalesce(
+  (select jsonb_build_object('role',t.role,'permissions',t.permissions) from public.livance_team t join auth.users u on u.id=t.user_id
+   where t.user_id=auth.uid() and t.active and u.email_confirmed_at is not null and lower(u.email)=t.email),
+  '{"role":"member"}'::jsonb) end$$;
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path='' as $$
+ select public.lv_my_access()->>'role' in ('owner','admin')$$;
+create or replace function public.lv_can(p_section text,p_level text default 'view') returns boolean language sql stable security definer set search_path='' as $$
+ select coalesce(a->>'role' in ('owner','admin') or (a->>'role'='staff' and (a->'permissions'->>p_section='edit' or (p_level='view' and a->'permissions'->>p_section='view'))),false)
+ from (select public.lv_my_access() a) x$$;
+revoke all on function public.lv_is_owner(),public.lv_my_access(),public.lv_can(text,text) from public,anon;
+grant execute on function public.lv_is_owner(),public.lv_my_access(),public.lv_can(text,text) to authenticated,service_role;
+grant execute on function public.is_admin() to anon,authenticated,service_role;
+
+-- What the admin panel reads or saves directly. Administrators keep their existing rules.
+drop policy if exists lv_team_leads_view on public.livance_enquiries;
+create policy lv_team_leads_view on public.livance_enquiries for select to authenticated using((select public.lv_can('leads')));
+drop policy if exists lv_team_leads_edit on public.livance_enquiries;
+create policy lv_team_leads_edit on public.livance_enquiries for update to authenticated using((select public.lv_can('leads','edit'))) with check((select public.lv_can('leads','edit')));
+drop policy if exists lv_team_notes_view on public.livance_crm_notes;
+create policy lv_team_notes_view on public.livance_crm_notes for select to authenticated using(case subject_type when 'lead' then (select public.lv_can('leads')) when 'customer' then (select public.lv_can('customers')) when 'booking' then (select public.lv_can('bookings')) else false end);
+drop policy if exists lv_team_notes_add on public.livance_crm_notes;
+create policy lv_team_notes_add on public.livance_crm_notes for insert to authenticated with check(author_id=(select auth.uid()) and case subject_type when 'lead' then (select public.lv_can('leads','edit')) when 'customer' then (select public.lv_can('customers','edit')) when 'booking' then (select public.lv_can('bookings','edit')) else false end);
+drop policy if exists lv_team_expenses_view on public.livance_expenses;
+create policy lv_team_expenses_view on public.livance_expenses for select to authenticated using((select public.lv_can('accounts')));
+drop policy if exists lv_team_expenses_add on public.livance_expenses;
+create policy lv_team_expenses_add on public.livance_expenses for insert to authenticated with check((select public.lv_can('accounts','edit')));
+drop policy if exists lv_team_invoices_view on public.livance_manual_invoices;
+create policy lv_team_invoices_view on public.livance_manual_invoices for select to authenticated using((select public.lv_can('accounts')));
+drop policy if exists lv_team_invoices_add on public.livance_manual_invoices;
+create policy lv_team_invoices_add on public.livance_manual_invoices for insert to authenticated with check((select public.lv_can('accounts','edit')));
+drop policy if exists lv_team_invoices_edit on public.livance_manual_invoices;
+create policy lv_team_invoices_edit on public.livance_manual_invoices for update to authenticated using((select public.lv_can('accounts','edit'))) with check((select public.lv_can('accounts','edit')));
+drop policy if exists lv_team_email_view on public.livance_email_logs;
+create policy lv_team_email_view on public.livance_email_logs for select to authenticated using((select public.lv_can('email')));
+drop policy if exists lv_team_tickets_view on public.tickets;
+create policy lv_team_tickets_view on public.tickets for select to authenticated using((select public.lv_can('tickets')));
+drop policy if exists lv_team_tickets_edit on public.tickets;
+create policy lv_team_tickets_edit on public.tickets for update to authenticated using((select public.lv_can('tickets','edit'))) with check((select public.lv_can('tickets','edit')));
+-- The server acts for staff in these tables, after checking their access itself.
+grant select,insert,update on public.livance_enquiries,public.livance_booking_requests,public.livance_email_logs,public.livance_revenue_targets,public.livance_state,public.tickets to service_role;
+grant select,insert on public.livance_suppressions,public.livance_unsubscribe_tokens to service_role;
+
 notify pgrst,'reload schema';
 commit;
 select 'Livance is ready' as result,

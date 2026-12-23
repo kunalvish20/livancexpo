@@ -17,6 +17,7 @@ const database=createServer((req,res)=>{let raw='';req.on('data',d=>raw+=d);req.
  calls.push(req.method+' '+path);
  // A token whose signature Supabase does not accept is refused, whatever its contents say.
  if(path==='/auth/v1/user')return who.endsWith('.sig')?say(res,200,{id:sub,email:sub===admin?'admin@example.invalid':'member@example.invalid',aud:'authenticated',user_metadata:{},app_metadata:{}}):say(res,401,{code:'bad_jwt',message:'bad token'});
+ if(path==='/rest/v1/rpc/lv_my_access')return say(res,404,{code:'PGRST202',message:'not installed yet'});
  if(path==='/rest/v1/rpc/is_admin')return say(res,200,sub===admin);
  if(path==='/rest/v1/profiles')return say(res,200,[{id:sub,role:sub===admin?'admin':'member',full_name:'Person'}]);
  if(path==='/rest/v1/livance_public_state')return say(res,200,[{version:1,payload:{centres:[{key:'gurugram',active:true,totalSeats:20}],rooms:[{id:'room-a',centre:'gurugram',active:true,seats:4,name:'Room A',capacity:4}]}}]);

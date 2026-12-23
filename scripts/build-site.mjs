@@ -145,6 +145,21 @@ function virtualOfficeCentreGallery(){
  const panels=groups.map((g,i)=>`<div class="vo-gallery-panel" id="vo-gallery-${g.id}" role="tabpanel" aria-labelledby="vo-gallery-tab-${g.id}" ${i?'hidden':''}><p class="vo-gallery-address">${esc(g.address)}</p><div class="vo-gallery-grid">${g.images.map(([file,alt],j)=>`<figure class="vo-gallery-photo ${j===0?'vo-gallery-feature':''}"><img src="/site/${file}" alt="${esc(alt)}" width="${j===0?960:480}" height="${j===0?700:345}" loading="lazy" decoding="async"></figure>`).join('')}</div></div>`).join('');
  return `<section class="vo-centre-gallery" id="vo-centre-gallery" aria-label="Explore our virtual office centres"><div class="wrap"><div class="vo-gallery-tabs" role="tablist" aria-label="Choose a Livance centre">${groups.map((g,i)=>`<button type="button" role="tab" id="vo-gallery-tab-${g.id}" aria-controls="vo-gallery-${g.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(g.name)}</button>`).join('')}</div>${panels}</div></section>`;
 }
+// Names the parts of a page's opening section, so phones can show heading, price, button and
+// photo on the first screen. The words, links and their order in the page stay as they are.
+function nameHeroParts(html){
+ const start=html.indexOf('<section class="site-hero'),end=html.indexOf('</section>',start);
+ if(start<0)return html;
+ const hero=html.slice(start,end),booking=/class="(live-book-action|hero-book)"/.test(hero);let lead=false;
+ const named=hero.replace(/<p>([\s\S]*?)<\/p>/g,(_,inner)=>{
+  const call=/href="tel:/.test(inner),button=/class="btn /.test(inner);
+  let name=button?(booking?'hero-help':'hero-act'):call?'hero-calls':/^<strong>₹/.test(inner)?'hero-price':lead?'hero-more':'hero-lead';
+  if(name==='hero-lead')lead=true;
+  if(call)inner=inner.replace(/(Delhi|Gurgaon|Call)\s*(<a [^>]*href="tel:[^>]*>[^<]*<\/a>)/g,'<span class="hero-call">$1 $2</span>').replace(/<\/span>\s*·\s*<span/g,'</span><span class="hero-dot"> · </span><span');
+  return `<p class="${name}">${inner}</p>`;
+ });
+ return html.slice(0,start)+named+html.slice(end);
+}
 function renderPageCore(p,preview=false){let html=polishPage(renderPageRaw(p,preview),p,preview,settings);if(p.path==='/dedicated-seats')html=dedicatedSeatsPhotos(html,preview);
   if(p.path==='/virtual-office'){
     const galleryAnchor=html.indexOf('<section class="site-hero');
@@ -170,7 +185,7 @@ function buildSiteCore(out){for(const [key,flag] of [['privacy-policy','privacyA
 function routesConfigCore(){const redirects=[{source:'/:path*',has:[{type:'host',value:'www.livance.co.in'}],destination:'https://livance.co.in/:path*',statusCode:301}];if(settings.landingRedirectApproved)redirects.push({source:'/landing',destination:'/virtual-office',statusCode:301});if(settings.hotDesksLive&&live('/hot-desks'))redirects.push({source:'/hot-desk',destination:'/hot-desks',statusCode:301});const rewrites=[{source:'/api/:path*',destination:'/api/index.js?__route=:path*'},...pages.filter(p=>p.path!=='/').map(p=>({source:p.path,destination:'/site-pages/'+filename(p.path)+'.html'})),{source:'/landing',destination:'/site-pages/virtual-office.html'},{source:'/hot-desk',destination:'/site-pages/workspaces.html'},{source:'/dedicated-desk',destination:'/site-pages/dedicated-seats.html'},{source:'/locations/cyber-city-gurugram',destination:'/site-pages/locations--nh-8.html'},{source:'/locations/ghitorni-delhi',destination:'/site-pages/locations--ghitorni.html'},...utilityPaths.map(p=>({source:p,destination:'/portal.html'})),...['/admin','/dashboard','/success'].map(p=>({source:p+'/:path*',destination:'/portal.html'}))];return {version:2,buildCommand:'npm run build',outputDirectory:'dist',...(redirects.length?{redirects}:{}),rewrites,crons:[{path:'/api/v2/guest/jobs/documents',schedule:'0 3 * * *'}]}}
 export function devPage(url){const pathname=new URL(url,'http://localhost').pathname.replace(/\/$/,'')||'/';let p=lookup(pathname);if(p)return {html:renderPage(p,true)};let target={'/landing':'/virtual-office','/hot-desk':'/workspaces','/dedicated-desk':'/dedicated-seats','/locations/cyber-city-gurugram':'/locations/nh-8','/locations/ghitorni-delhi':'/locations/ghitorni'}[pathname];if(pathname==='/landing'&&settings.landingRedirectApproved)return {redirect:'/virtual-office'};if(pathname==='/hot-desk'&&settings.hotDesksLive&&live('/hot-desks'))return {redirect:'/hot-desks'};if(target)return {html:renderPage(lookup(target))};if(isUtility(pathname))return {portal:true};return null;}
 const discoveryLinks='<link rel="describedby" href="/llms.txt" type="text/markdown"><link rel="ard" href="/.well-known/ard.json" type="application/json">';
-export function renderPage(p,preview=false){return premiumPage(renderPageCore(p,preview),p,preview,settings).replace('</head>',discoveryLinks+'</head>')}
+export function renderPage(p,preview=false){return nameHeroParts(premiumPage(renderPageCore(p,preview),p,preview,settings)).replace('</head>',discoveryLinks+'</head>')}
 export function buildSite(out){
   const llms=fs.readFileSync(path.join(root,'public','llms.txt'),'utf8');
   const listed=[...llms.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(match=>match[1]).filter(url=>url.startsWith(settings.domain+'/'));

@@ -7,7 +7,10 @@
   const forms=[...root.querySelectorAll('.finder form')];
   const activeTab=(index,focus=false)=>{
     tabs.forEach((t,i)=>{const yes=i===index;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;forms[i].hidden=!yes;});
-    if(focus)tabs[index].focus();
+    if(focus)tabs[index].focus({preventScroll:true});
+    // On phones the row slides sideways until the chosen service sits in the middle.
+    const row=tabs[index].parentElement,tab=tabs[index].getBoundingClientRect(),box=row.getBoundingClientRect();
+    if(row.scrollWidth>row.clientWidth)row.scrollBy({left:tab.left+tab.width/2-box.left-box.width/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   };
   tabs.forEach((tab,index)=>{
     tab.type='button';tab.addEventListener('click',()=>activeTab(index));
