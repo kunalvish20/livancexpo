@@ -19,7 +19,15 @@
   activeTab(0);
   const chips=[...root.querySelectorAll('[data-filter] button[data-f]')];
   const cards=[...root.querySelectorAll('[data-cat]')];
+  // Phones start with three services; "More services" brings in the rest.
+  const rates=root.querySelector('.rates[data-short]'),more=root.querySelector('.rates-more');
+  let allServices=false;
+  more?.addEventListener('click',()=>{
+    allServices=true;rates.removeAttribute('data-short');rates.classList.add('is-opened');
+    rates.children[3]?.focus({preventScroll:true});
+  });
   const filter=group=>{
+    rates?.toggleAttribute('data-short',group==='all'&&!allServices);
     chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===group)));
     cards.forEach(c=>{c.hidden=group!=='all'&&c.dataset.cat!==group;});
   };

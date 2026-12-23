@@ -97,4 +97,33 @@ body .lv-site-footer a:hover{color:#fff!important;text-decoration:underline!impo
  .lv-site-footer .col:nth-child(1),.lv-site-footer .col:nth-child(3){grid-column:1/-1}
  .lv-site-footer .col:nth-child(3){order:5}
 }
-@media(prefers-reduced-motion:reduce){.lv-site-header *,.lv-site-footer *{transition:none!important}}
+/* ---------- Mobile menu: opens like a curtain, links follow one by one ----------
+   Every surface only toggles the nav's hidden attribute; the motion lives here. Closed, it is
+   invisible to screen readers and the keyboard as well (visibility), not just faded out. */
+@media(max-width:1100px){
+ .lv-site-header .lv-mobile-nav{animation:none!important;visibility:visible;clip-path:inset(0 0 -60px 0);transition:clip-path .46s cubic-bezier(.22,1,.36,1),visibility 0s}
+ .lv-site-header .lv-mobile-nav[hidden]{display:block!important;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .28s cubic-bezier(.4,0,.2,1),visibility 0s .28s}
+ .lv-site-header .lv-mobile-nav>.wrap{max-height:none!important;overflow:visible!important}
+ .lv-site-header .lv-mobile-nav>.wrap>*{transition:opacity .34s ease-out calc(60ms + var(--i,0)*30ms),transform .5s cubic-bezier(.22,1,.36,1) calc(60ms + var(--i,0)*30ms),background-color .15s!important}
+ .lv-site-header .lv-mobile-nav[hidden]>.wrap>*{opacity:0;transform:translateY(16px);transition:opacity .16s,transform 0s .28s!important}
+ .lv-site-header .lv-mobile-nav>.wrap>:nth-child(2){--i:1}.lv-site-header .lv-mobile-nav>.wrap>:nth-child(3){--i:2}.lv-site-header .lv-mobile-nav>.wrap>:nth-child(4){--i:3}.lv-site-header .lv-mobile-nav>.wrap>:nth-child(5){--i:4}.lv-site-header .lv-mobile-nav>.wrap>:nth-child(6){--i:5}.lv-site-header .lv-mobile-nav>.wrap>:nth-child(7){--i:6}.lv-site-header .lv-mobile-nav>.wrap>:nth-child(n+8){--i:7}
+ /* the page behind dims */
+ .lv-site-header::after{content:'';position:absolute;z-index:-1;top:100%;left:0;right:0;height:calc(100dvh - 68px);background:rgba(14,27,54,.42);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s,visibility 0s .28s}
+ .lv-site-header:has(.lv-mobile-nav:not([hidden]))::after{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s,visibility 0s}
+ /* burger folds into a cross and gives under the thumb */
+ .lv-site-header .lv-burger{transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .2s,border-color .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .lv-site-header .lv-burger:active{transform:scale(.92)}
+ .lv-site-header .lv-burger[aria-expanded=true]{background:var(--lx-mist);border-color:var(--lx-ink)}
+ .lv-site-header .lv-burger span,.lv-site-header .lv-burger span::before,.lv-site-header .lv-burger span::after{transition:transform .42s cubic-bezier(.22,1,.36,1),background-color .12s}
+ /* Workspaces and Locations glide open; plus turns into minus */
+ .lv-site-header .lv-mobile-nav{interpolate-size:allow-keywords}
+ .lv-site-header .lv-mobile-nav :is(a,summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ .lv-site-header .lv-mobile-nav summary{align-items:center}
+ .lv-site-header .lv-mobile-nav summary::after,.lv-site-header .lv-mobile-nav details[open] summary::after{content:'';float:none;flex:none;width:14px;height:14px;margin-right:4px;background:linear-gradient(var(--lx-orange),var(--lx-orange)) center/14px 2px no-repeat,linear-gradient(var(--lx-orange),var(--lx-orange)) center/2px 14px no-repeat;transition:transform .4s cubic-bezier(.22,1,.36,1),background-size .3s}
+ .lv-site-header .lv-mobile-nav details[open] summary::after{background-size:14px 2px,2px 0;transform:rotate(180deg)}
+ .lv-site-header .lv-mobile-nav details::details-content{height:0;overflow:clip;opacity:0;transition:height .4s cubic-bezier(.22,1,.36,1),opacity .3s,content-visibility .4s allow-discrete}
+ .lv-site-header .lv-mobile-nav details[open]::details-content{height:auto;opacity:1}
+ .lv-site-header .lv-mobile-nav :is(a:not(.mobile-book),summary):active{background:var(--lx-mist)!important}
+ .lv-site-header .lv-mobile-nav .mobile-book:active{background:var(--lx-orange-deep)!important}
+}
+@media(prefers-reduced-motion:reduce){.lv-site-header::after,.lv-site-header *,.lv-site-header *::before,.lv-site-header *::after,.lv-site-footer *{transition:none!important}}

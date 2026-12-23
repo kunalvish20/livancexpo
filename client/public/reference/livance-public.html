@@ -1114,7 +1114,11 @@ module.exports = { esc, markdown, inline, plain, slugify, readMinutes };
   }
   function bindChrome() {
     var b = $('#burger'), m = $('#mnav');
-    if (b) b.onclick = function () { m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); };
+    var showMenu = function (open) { m.hidden = !open; b.setAttribute('aria-expanded', String(open)); };
+    if (b) { b.onclick = function () { showMenu(m.hidden); };
+      // Tapping the dimmed page or pressing Escape closes the menu, as on the rest of the site.
+      document.onpointerdown = function (e) { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) showMenu(false); };
+      document.onkeyup = function (e) { if (e.key === 'Escape' && !m.hidden) { showMenu(false); b.focus(); } }; }
     // Match the SEO site's accessible dropdown toggle while preserving hover on desktop.
     $$('.lv-menu > .drop-toggle').forEach(function(toggle){
       toggle.onclick=function(e){
