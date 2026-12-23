@@ -16,7 +16,7 @@ function templateVariables({company,centre,plan}){return {
 function formattedInline(value,variables){return String(value).split(/(\{\{(?:company|date|start_date|centre_address|city|signatory|term|plan|fee)\}\}|\*\*[^*]+\*\*)/g).filter(Boolean).map((part,i)=>{
  const token=/^\{\{([a-z_]+)\}\}$/.exec(part);
  if(token)return <mark key={i} className="vo-doc-placeholder">{variables[token[1]]??''}</mark>;
- if(part.startsWith('**')&&part.endsWith('**'))return <strong key={i}>{part.slice(2,-2)}</strong>;
+ if(part.startsWith('**')&&part.endsWith('**'))return <strong key={i}>{formattedInline(part.slice(2,-2),variables)}</strong>;
  return <React.Fragment key={i}>{part}</React.Fragment>;
 });}
 function DocumentBody({body,variables}){

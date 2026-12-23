@@ -8,7 +8,7 @@
  const fmt=n=>'₹'+n.toLocaleString('en-IN');
  const inCalendar=d=>d.toISOString().slice(0,10);
  function paint(){
-  days.replaceChildren();let cursor=new Date(now),added=0;
+  const left=days.scrollLeft;days.replaceChildren();let cursor=new Date(now),added=0;
   while(added<14){if(cursor.getUTCDay()!==0){
     const iso=inCalendar(cursor),btn=document.createElement('button');btn.type='button';btn.className='lv-dp-day'+(iso===selected?' is-selected':'');
     btn.setAttribute('aria-pressed',String(iso===selected));btn.dataset.date=iso;
@@ -17,6 +17,7 @@
     btn.innerHTML='<span>'+weekday+'</span><strong>'+cursor.getUTCDate()+'</strong><span>'+month+' · Verify seats</span>';
     btn.addEventListener('click',()=>{selected=iso;paint();update()});days.append(btn);added++;
   }cursor.setUTCDate(cursor.getUTCDate()+1)}
+  days.scrollLeft=left;
  }
  function update(){
    const name=centre==='gurugram'?'Cyber City, Gurugram':'Ghitorni, New Delhi';
